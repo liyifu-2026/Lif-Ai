@@ -6,7 +6,6 @@ const router = useRouter()
 const activeTab = ref('datasource')
 const isSidebarCollapsed = ref(false)
 
-// Dynamically import components to avoid circular dependencies and keep bundle size small
 const DatasourceManager = defineAsyncComponent(() => import('@/views/datasource/datasource-manager.vue'))
 const UserManager = defineAsyncComponent(() => import('@/views/user/user-manager.vue'))
 const LLMConfig = defineAsyncComponent(() => import('@/views/system/config/llm-config.vue'))
@@ -16,304 +15,262 @@ const SqlExampleLibrary = defineAsyncComponent(() => import('@/views/system/conf
 const EmbeddingMigration = defineAsyncComponent(() => import('@/views/system/config/embedding-migration.vue'))
 
 const menuItems = [
-  { key: 'datasource', label: '库表配置', icon: 'i-material-symbols:database-outline' },
-  { key: 'llm', label: '模型配置', icon: 'i-material-symbols:settings-outline' },
-  { key: 'user', label: '用户管理', icon: 'i-material-symbols:person-outline' },
-  { key: 'permission', label: '权限配置', icon: 'i-material-symbols:lock-outline' },
-  { key: 'terminology', label: '术语配置', icon: 'i-material-symbols:book-outline' },
-  { key: 'sql', label: 'SQL示例', icon: 'i-material-symbols:code' },
-  { key: 'embedding', label: '数据迁移', icon: 'i-material-symbols:sync' },
+  { key: 'datasource', label: '库表配置', icon: 'i-ri:database-2-line' },
+  { key: 'llm', label: '模型配置', icon: 'i-ri:ai-generate' },
+  { key: 'user', label: '用户管理', icon: 'i-ri:user-settings-line' },
+  { key: 'permission', label: '权限配置', icon: 'i-ri:shield-check-line' },
+  { key: 'terminology', label: '术语配置', icon: 'i-ri:book-2-line' },
+  { key: 'sql', label: 'SQL示例', icon: 'i-ri:code-s-slash-line' },
+  { key: 'embedding', label: '数据迁移', icon: 'i-ri:refresh-line' },
 ]
 
 const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value
 }
 
-// 返回对话页面
 const handleBack = () => {
   router.push({ name: 'ChatIndex' })
 }
 </script>
 
 <template>
-  <div class="system-settings-page-container">
-    <!-- Left Sidebar -->
-    <div
-      class="page-sidebar"
-      :class="{ collapsed: isSidebarCollapsed }"
-    >
+  <div class="system-settings-page">
+    <div class="page-sidebar" :class="{ collapsed: isSidebarCollapsed }">
       <div class="sidebar-header">
-        <div
-          v-show="!isSidebarCollapsed"
-          class="title"
-        >
-          系统设置
+        <div v-show="!isSidebarCollapsed" class="page-label">
+          <span class="label-text">系统设置</span>
         </div>
-        <div
-          class="collapse-btn"
-          @click="toggleSidebar"
-        >
-          <div
-            class="i-hugeicons:menu-01 text-20 transition-transform duration-300"
-            :class="{ 'rotate-180': isSidebarCollapsed }"
-          ></div>
-        </div>
+        <button class="collapse-btn" @click="toggleSidebar" :title="isSidebarCollapsed ? '展开' : '收起'">
+          <span class="i-ri:menu-3-line collapse-icon" :class="{ 'is-collapsed': isSidebarCollapsed }"></span>
+        </button>
       </div>
-      <div class="sidebar-menu">
-        <div
+
+      <nav class="sidebar-nav">
+        <button
           v-for="item in menuItems"
           :key="item.key"
-          class="menu-item"
+          class="nav-item"
           :class="{ active: activeTab === item.key, collapsed: isSidebarCollapsed }"
           :title="isSidebarCollapsed ? item.label : ''"
           @click="activeTab = item.key"
         >
-          <div class="icon-wrapper">
-            <div :class="[item.icon, 'text-20']"></div>
-          </div>
-          <span
-            v-show="!isSidebarCollapsed"
-            class="label"
-          >{{ item.label }}</span>
-        </div>
-      </div>
+          <span :class="[item.icon, 'nav-icon']"></span>
+          <span v-show="!isSidebarCollapsed" class="nav-label">{{ item.label }}</span>
+        </button>
+      </nav>
 
       <div class="sidebar-footer">
-        <div
-          class="menu-item"
+        <button
+          class="nav-item back-item"
           :class="{ collapsed: isSidebarCollapsed }"
           :title="isSidebarCollapsed ? '返回' : ''"
           @click="handleBack"
         >
-          <div class="icon-wrapper">
-            <div class="i-hugeicons:arrow-left-01 text-20"></div>
-          </div>
-          <span
-            v-show="!isSidebarCollapsed"
-            class="label"
-          >返回</span>
-        </div>
+          <span class="i-ri:arrow-left-s-line nav-icon"></span>
+          <span v-show="!isSidebarCollapsed" class="nav-label">返回</span>
+        </button>
       </div>
     </div>
 
-    <!-- Right Content -->
-    <div class="page-content">
-      <div
-        v-if="activeTab === 'datasource'"
-        class="h-full relative"
-      >
-        <!-- Masking the header of DatasourceManager via CSS is hacky, but since we are reusing the component -->
-        <!-- Ideally DatasourceManager should accept a prop to hide header/back button, but for now we wrap it -->
+    <main class="page-content">
+      <div v-if="activeTab === 'datasource'" class="content-wrapper">
         <DatasourceManager />
       </div>
-
-      <div
-        v-else-if="activeTab === 'llm'"
-        class="h-full"
-      >
+      <div v-else-if="activeTab === 'llm'" class="content-wrapper">
         <LLMConfig />
       </div>
-
-      <div
-        v-else-if="activeTab === 'user'"
-        class="h-full"
-      >
+      <div v-else-if="activeTab === 'user'" class="content-wrapper">
         <UserManager />
       </div>
-
-      <div
-        v-else-if="activeTab === 'permission'"
-        class="h-full"
-      >
+      <div v-else-if="activeTab === 'permission'" class="content-wrapper">
         <PermissionConfig />
       </div>
-
-      <div
-        v-else-if="activeTab === 'terminology'"
-        class="h-full"
-      >
+      <div v-else-if="activeTab === 'terminology'" class="content-wrapper">
         <TerminologyConfig />
       </div>
-
-      <div
-        v-else-if="activeTab === 'sql'"
-        class="h-full"
-      >
+      <div v-else-if="activeTab === 'sql'" class="content-wrapper">
         <SqlExampleLibrary />
       </div>
-
-      <div
-        v-else-if="activeTab === 'embedding'"
-        class="h-full"
-      >
+      <div v-else-if="activeTab === 'embedding'" class="content-wrapper">
         <EmbeddingMigration />
       </div>
-    </div>
+    </main>
   </div>
 </template>
 
 <style lang="scss" scoped>
-$primary-color: #1e40af;
-$primary-bg: rgba(30, 64, 175, 8%);
-$text-primary: #1f2937;
-$text-secondary: #64748b;
-$text-muted: #6b7280;
-$border-color: #d1d5db;
-$border-light: #e5e7eb;
-$bg-subtle: #f8f9fa;
-$radius-base: 4px;
+@use "@/styles/typography.scss" as *;
 
-.system-settings-page-container {
+$sidebar-width: 220px;
+$sidebar-collapsed-width: 64px;
+$header-height: 64px;
+
+.system-settings-page {
   display: flex;
   height: 100%;
   width: 100%;
-  overflow: hidden;
-  background-color: $bg-subtle;
+  background: var(--c-bg);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(var(--c-primary-rgb), 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(var(--c-primary-rgb), 0.02) 0%, transparent 50%);
+    pointer-events: none;
+  }
 }
 
 .page-sidebar {
-  width: 240px;
-  background-color: #fff;
-  border-right: 1px solid $border-light;
+  width: $sidebar-width;
+  background: var(--c-surface);
+  border-right: 1px solid var(--c-border);
   display: flex;
   flex-direction: column;
-  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   &.collapsed {
-    width: 64px;
+    width: $sidebar-collapsed-width;
+  }
+}
 
-    .sidebar-header {
-      padding: 20px 0;
-      justify-content: center;
+.sidebar-header {
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+
+  .page-label {
+    overflow: hidden;
+  }
+
+  .label-text {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: var(--c-text);
+    letter-spacing: -0.02em;
+  }
+}
+
+.collapse-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--c-text-muted);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--c-surface-muted);
+    color: var(--c-text);
+  }
+
+  .collapse-icon {
+    font-size: 18px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-collapsed {
+      transform: rotate(180deg);
     }
+  }
+}
 
-    .sidebar-menu {
-      padding: 12px 8px;
-    }
+.sidebar-nav {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 
-    .menu-item {
-      padding: 12px 0;
-      justify-content: center;
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--c-border);
+}
 
-      .icon-wrapper {
-        margin-right: 0;
-      }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--c-text-secondary);
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  text-align: left;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--c-surface-muted);
+    color: var(--c-text);
+  }
+
+  &.active {
+    background: rgba(var(--c-primary-rgb), 0.08);
+    color: var(--c-primary);
+
+    .nav-icon {
+      color: var(--c-primary);
     }
   }
 
-  .sidebar-header {
-    padding: 20px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid $border-light;
-    color: $text-primary;
-    white-space: nowrap;
+  &.collapsed {
+    justify-content: center;
+    padding: 10px;
 
-    .title {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .collapse-btn {
-      cursor: pointer;
-      color: $text-muted;
-      padding: 4px;
-      border-radius: $radius-base;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      &:hover {
-        background-color: $bg-subtle;
-        color: $text-primary;
-      }
+    .nav-icon {
+      margin-right: 0;
     }
   }
 
-  .sidebar-menu {
-    padding: 12px;
-    flex: 1;
-    overflow: hidden auto;
+  &.back-item {
+    color: var(--c-text-muted);
 
-    .menu-item {
-      padding: 10px 16px;
-      margin-bottom: 2px;
-      border-radius: $radius-base;
-      cursor: pointer;
-      color: $text-secondary;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-      border: 1px solid transparent;
-
-      .icon-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 12px;
-        transition: margin 0.2s;
-      }
-
-      &:hover {
-        background-color: $bg-subtle;
-        color: $text-primary;
-        border-color: $border-light;
-      }
-
-      &.active {
-        background-color: $primary-bg;
-        color: $primary-color;
-        font-weight: 500;
-        border-color: transparent;
-      }
+    &:hover {
+      color: var(--c-text);
     }
   }
+}
 
-  .sidebar-footer {
-    padding: 12px;
-    border-top: 1px solid $border-light;
+.nav-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
 
-    .menu-item {
-      padding: 10px 16px;
-      border-radius: $radius-base;
-      cursor: pointer;
-      color: $text-secondary;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-      border: 1px solid transparent;
-
-      &.collapsed {
-        padding: 12px 0;
-        justify-content: center;
-        .icon-wrapper { margin-right: 0; }
-      }
-
-      .icon-wrapper {
-        margin-right: 12px;
-      }
-
-      &:hover {
-        background-color: $bg-subtle;
-        color: $text-primary;
-        border-color: $border-light;
-      }
-    }
-  }
+.nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .page-content {
   flex: 1;
   height: 100%;
-  overflow-y: auto;
-  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.content-wrapper {
+  height: 100%;
 
   :deep(.datasource-manager .header .title-section .back-btn),
   :deep(.user-manager .header .title-section .back-btn),
@@ -325,7 +282,7 @@ $radius-base: 4px;
   :deep(.user-manager),
   :deep(.llm-config) {
     height: 100%;
-    padding: 24px 32px;
+    padding: 32px 40px;
   }
 }
 </style>

@@ -663,11 +663,11 @@ onMounted(() => {
 @use "@/styles/typography.scss" as *;
 .table-list-layout {
   height: 100vh;
-  background-color: #f9fafb;
+  background-color: var(--c-bg);
 }
 
 .sidebar {
-  background-color: #fff;
+  background-color: var(--c-surface);
   display: flex;
   flex-direction: column;
 
@@ -677,9 +677,9 @@ onMounted(() => {
   }
 
   .sidebar-header {
-    padding: 16px;
-    border-bottom: 1px solid #f3f4f6;
-    background: #fff;
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--c-border-light);
+    background: var(--c-surface);
     flex-shrink: 0;
 
     .header-top {
@@ -687,11 +687,11 @@ onMounted(() => {
       align-items: center;
 
       .back-btn {
-        margin-right: 8px;
-        color: #6b7280;
+        margin-right: var(--space-sm);
+        color: var(--c-text-muted);
 
         &:hover {
-          color: #111827;
+          color: var(--c-text);
         }
       }
 
@@ -713,22 +713,22 @@ onMounted(() => {
   }
 
   .search-area {
-    padding: 12px 16px;
-    background: #fff;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--c-surface);
     flex-shrink: 0;
   }
 
   .list-content {
     flex: 1;
     overflow-y: auto;
-    padding: 0 8px 16px;
+    padding: 0 var(--space-sm) var(--space-lg);
 
     .list-item {
       display: flex;
       align-items: flex-start;
       padding: 10px 12px;
       cursor: pointer;
-      border-radius: 6px;
+      border-radius: var(--radius-base);
       margin-bottom: 2px;
       font-size: $font-size-base;
       font-weight: $font-weight-normal;
@@ -741,7 +741,7 @@ onMounted(() => {
 
       .item-icon {
         margin-right: 10px;
-        color: #9ca3af;
+        color: var(--c-border);
         display: flex;
         align-items: center;
         margin-top: 3px;
@@ -775,38 +775,38 @@ onMounted(() => {
       }
 
       &:hover {
-        background-color: #f3f4f6;
-        color: #111827;
+        background-color: var(--c-surface-muted);
+        color: var(--c-text);
 
         .item-icon {
-          color: #4b5563;
+          color: var(--c-text-muted);
         }
       }
 
       &.active {
-        background-color: #eff6ff;
-        color: #2563eb;
+        background-color: var(--c-accent);
+        color: #fff;
         font-weight: 500;
 
         .item-icon {
-          color: #2563eb;
+          color: #fff;
         }
       }
     }
   }
 
   .sidebar-footer {
-    padding: 20px;
+    padding: var(--space-xl);
     margin-bottom: 10px;
-    border-top: 1px solid #fff;
-    background: #fff;
+    border-top: 1px solid var(--c-surface);
+    background: var(--c-surface);
     display: flex;
     justify-content: center;
   }
 }
 
 .main-content {
-  background-color: #fff;
+  background-color: var(--c-surface);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -814,8 +814,8 @@ onMounted(() => {
 
 .relationship-content {
   height: 100%;
-  padding: 16px;
-  background-color: #f9fafb;
+  padding: var(--space-lg);
+  background-color: var(--c-bg);
 }
 
 .table-detail {
@@ -825,15 +825,15 @@ onMounted(() => {
   overflow: hidden;
 
   .detail-header {
-    padding: 24px 32px;
-    border-bottom: 1px solid #f3f4f6;
+    padding: var(--space-2xl) 32px;
+    border-bottom: 1px solid var(--c-border-light);
     flex-shrink: 0;
 
     .title-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
 
       .table-title {
         @include h2-style;
@@ -854,12 +854,12 @@ onMounted(() => {
       color: $text-color-secondary;
 
       .label {
-        margin-right: 8px;
+        margin-right: var(--space-sm);
       }
 
       .value {
-        color: #374151;
-        margin-right: 16px;
+        color: var(--c-text);
+        margin-right: var(--space-lg);
       }
 
       .edit-btn {
@@ -887,7 +887,7 @@ onMounted(() => {
 
       .n-tab-pane {
         height: 100%;
-        padding: 16px 0;
+        padding: var(--space-lg) 0;
       }
     }
   }
@@ -895,8 +895,8 @@ onMounted(() => {
 
 .table-wrapper {
   height: 100%;
-  border: 1px solid #f3f4f6;
-  border-radius: 8px;
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-base);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -906,14 +906,14 @@ onMounted(() => {
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid #f3f4f6;
-  border-radius: 8px;
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-base);
   overflow: hidden;
 
   .preview-header {
-    padding: 12px 16px;
-    background: #f9fafb;
-    border-bottom: 1px solid #f3f4f6;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--c-surface-muted);
+    border-bottom: 1px solid var(--c-border-light);
     font-size: $font-size-sm;
     font-weight: $font-weight-medium;
     line-height: $line-height-sm;
@@ -934,7 +934,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f9fafb;
+  background-color: var(--c-bg);
 }
 
 .editable-cell {
@@ -948,7 +948,7 @@ onMounted(() => {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    margin-right: 8px;
+    margin-right: var(--space-sm);
   }
 
   .edit-icon {
@@ -968,7 +968,7 @@ onMounted(() => {
 }
 
 .mapping-hint {
-  margin-top: 8px;
+  margin-top: var(--space-sm);
   font-size: $font-size-sm;
   font-weight: $font-weight-normal;
   line-height: $line-height-sm;

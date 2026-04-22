@@ -47,6 +47,12 @@ const childrenRoutes: Array<RouteRecordRaw> = [
     meta: { requiresAuth: true },
   },
   {
+    path: 'knowledge-detail',
+    name: 'KnowledgeDetail',
+    component: () => import('@/views/knowledge/knowledge-detail.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
     path: 'llm-config',
     name: 'LLMConfig',
     component: () => import('@/views/system/config/llm-config.vue'),

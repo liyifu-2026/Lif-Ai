@@ -15,6 +15,8 @@ const formModel = reactive({
   name: '',
   description: '',
   type: 'document',
+  syncToDify: true,
+  indexing_technique: 'high_quality'
 })
 
 const typeOptions = [
@@ -23,18 +25,15 @@ const typeOptions = [
   { label: 'API 知识库 / API', value: 'api' },
 ]
 
-const columns = [
-  { title: '名称 / Name', key: 'name', width: 200 },
-  { title: '类型 / Type', key: 'type', width: 120 },
-  { title: '描述 / Description', key: 'description' },
-  { title: '文档数 / Docs', key: 'doc_count', width: 100 },
-  { title: '更新时间 / Updated', key: 'update_time', width: 180 },
+const indexingOptions = [
+  { label: '高质量 / High Quality', value: 'high_quality' },
+  { label: '经济 / Economy', value: 'economy' },
 ]
 
 const fetchKnowledgeList = async () => {
   loading.value = true
   try {
-    const res = await GlobalAPI.query_demand_records(1, 999999)
+    const res = await GlobalAPI.query_knowledge_list(1, 999999)
     const json = await res.json()
     if (json?.data !== undefined) {
       knowledgeList.value = json.data.records
@@ -50,19 +49,26 @@ const fetchKnowledgeList = async () => {
 }
 
 const handleCreate = () => {
+  formModel.syncToDify = true
+  formModel.indexing_technique = 'high_quality'
   showModal.value = true
 }
 
 const handleSubmit = async () => {
-  if (!formModel.name) {
-    message.warning('请输入知识库名称')
+  try {
+    await formRef.value?.validate()
+  } catch (errors: any) {
+    message.warning('请完善表单必填项')
     return
   }
+  
   try {
-    const res = await GlobalAPI.insert_demand_manager({
-      doc_name: formModel.name,
-      doc_desc: formModel.description,
-      file_key: '',
+    const res = await GlobalAPI.create_knowledge({
+      name: formModel.name,
+      description: formModel.description,
+      doc_type: formModel.type,
+      sync_to_dify: formModel.syncToDify,
+      indexing_technique: formModel.indexing_technique,
     })
     const json = await res.json()
     if (json?.data !== undefined && json?.data) {
@@ -71,6 +77,8 @@ const handleSubmit = async () => {
       formModel.name = ''
       formModel.description = ''
       formModel.type = 'document'
+      formModel.syncToDify = true
+      formModel.indexing_technique = 'high_quality'
       fetchKnowledgeList()
     }
   } catch (e) {
@@ -80,7 +88,22 @@ const handleSubmit = async () => {
 }
 
 const handleRowClick = (row: any) => {
-  router.push({ name: 'KnowledgeManager' })
+  router.push({
+    name: 'KnowledgeDetail',
+    query: {
+      id: row.id,
+      dify_id: row.dify_dataset_id,
+      name: row.name,
+    }
+  })
+}
+
+const rules = {
+  name: {
+    required: true,
+    message: '请输入知识库名称',
+    trigger: 'blur'
+  }
 }
 
 const navigateToDemand = () => {
@@ -140,19 +163,23 @@ onMounted(() => {
           v-for="item in knowledgeList"
           :key="item.id"
           class="knowledge-card"
+          @click="handleRowClick(item)"
         >
           <div class="card-top-bar"></div>
           <div class="card-body">
             <div class="card-header">
               <IconifyIcon icon="hugeicons:book-02" class="card-icon" />
-              <span class="card-name">{{ item.doc_name || '未命名' }}</span>
+              <span class="card-name">{{ item.name || '未命名' }}</span>
             </div>
-            <p class="card-desc">{{ item.doc_desc || '暂无描述' }}</p>
+            <p class="card-desc">{{ item.description || '暂无描述' }}</p>
             <div class="card-meta">
               <span class="meta-item">
                 <IconifyIcon icon="hugeicons:file-02" />
-                功能点: {{ item.fun_num || 0 }}
+                文档: {{ item.doc_count || 0 }}
               </span>
+              <n-tag v-if="item.dify_dataset_id" size="small" type="success" round>
+                已同步 Dify
+              </n-tag>
               <span class="meta-item meta-time">
                 {{ item.update_time || '--' }}
               </span>
@@ -168,7 +195,7 @@ onMounted(() => {
       title="新建知识库 / Create Knowledge Base"
       style="width: 520px"
     >
-      <n-form ref="formRef" :model="formModel" label-placement="left" label-width="100">
+      <n-form ref="formRef" :model="formModel" :rules="rules" label-placement="left" label-width="100">
         <n-form-item label="名称 / Name" path="name">
           <n-input v-model:value="formModel.name" placeholder="请输入知识库名称" />
         </n-form-item>
@@ -182,6 +209,15 @@ onMounted(() => {
             placeholder="请输入知识库描述"
             :rows="3"
           />
+        </n-form-item>
+        <n-form-item label="Dify / Sync" path="syncToDify">
+          <n-switch v-model:value="formModel.syncToDify">
+            <template #checked>同步</template>
+            <template #unchecked>本地</template>
+          </n-switch>
+        </n-form-item>
+        <n-form-item v-if="formModel.syncToDify" label="索引 / Index" path="indexing_technique">
+          <n-select v-model:value="formModel.indexing_technique" :options="indexingOptions" />
         </n-form-item>
       </n-form>
       <template #action>

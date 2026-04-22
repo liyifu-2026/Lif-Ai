@@ -256,6 +256,31 @@ const refInputTextString = ref<InputInst | null>()
 // 默认选中的对话类型
 const qa_type = ref('COMMON_QA')
 
+// 知识库问答 - 选中的知识库
+const selectedKnowledgeBase = ref<{id: number, name: string, dify_dataset_id: string} | null>(null)
+const knowledgeBaseList = ref<{id: number, name: string, dify_dataset_id: string}[]>([])
+const knowledgeBaseLoading = ref(false)
+
+// 加载知识库列表
+const loadKnowledgeBaseList = async () => {
+  if (qa_type.value !== 'KNOWLEDGE_QA') return
+  knowledgeBaseLoading.value = true
+  try {
+    const res = await GlobalAPI.query_knowledge_list(1, 100)
+    const json = await res.json()
+    if (json?.data?.records) {
+      // 只显示已同步 Dify 的知识库
+      knowledgeBaseList.value = json.data.records.filter(
+        (kb: any) => kb.dify_dataset_id
+      )
+    }
+  } catch (e) {
+    console.error('加载知识库列表失败', e)
+  } finally {
+    knowledgeBaseLoading.value = false
+  }
+}
+
 // 斜杠命令 - 技能选择
 const slashCmd = useSlashCommand(refInputTextString, inputTextString, computed(() => qa_type.value === 'COMMON_QA'))
 
@@ -808,6 +833,12 @@ const handleCreateStylized = async (
     upload_file_list = businessStore.file_list
   }
 
+  // 知识库问答：必须选择知识库
+  if (currentQaType === 'KNOWLEDGE_QA' && !selectedKnowledgeBase.value) {
+    message.warning('请先选择一个知识库')
+    return
+  }
+
   if (showDefaultPage.value) {
     // 新建对话 时输入新问题 清空历史数据
     conversationItems.value = []
@@ -902,6 +933,7 @@ const handleCreateStylized = async (
         qa_type: currentQaType, // Pass qa_type explicitly
         datasource_id: selectedDatasource.value?.id,
         selected_skills: currentSelectedSkills.length > 0 ? currentSelectedSkills : undefined,
+        dataset_id: currentQaType === 'KNOWLEDGE_QA' ? selectedKnowledgeBase.value?.dify_dataset_id : undefined,
       },
     )
 
@@ -1513,6 +1545,7 @@ const handleSubmitFromDefaultPage = (payload: { text: string, mode: string, data
 // QA Options configuration (duplicated from DefaultPage for consistency in pill display)
 const qaOptions = [
   { icon: 'i-hugeicons:ai-chat-02', label: '智能问答', value: 'COMMON_QA', color: '#7E6BF2' },
+  { icon: 'i-hugeicons:book-02', label: '知识库问答', value: 'KNOWLEDGE_QA', color: '#3b82f6' },
   { icon: 'i-hugeicons:database-01', label: '数据问答', value: 'DATABASE_QA', color: '#10b981' },
   { icon: 'i-hugeicons:table-01', label: '表格问答', value: 'FILEDATA_QA', color: '#f59e0b' },
   { icon: 'i-hugeicons:search-02', label: '深度问数', value: 'REPORT_QA', color: '#8b5cf6' },
@@ -1523,6 +1556,7 @@ const currentQaOption = computed(() => {
 })
 
 const showModeSelector = ref(false)
+const showKnowledgeBasePopover = ref(false)
 
 const clearMode = () => {
   // 点击删除图标后，设置成新对话并显示默认页面
@@ -1540,6 +1574,14 @@ const selectMode = (mode: string) => {
   // 关闭所有数据源弹窗
   showDatasourcePopover.value = false
   showReportQaDatasourcePopover.value = false
+  showKnowledgeBasePopover.value = false
+
+// 知识库问答：加载知识库列表
+  if (mode === 'KNOWLEDGE_QA') {
+    loadKnowledgeBaseList()
+  } else {
+    selectedKnowledgeBase.value = null
+  }
 }
 
 const handleDatasourceSelect = (ds: any) => {
@@ -2484,6 +2526,7 @@ const handleHistoryClick = async (item: any) => {
                       borderColor: `${currentQaOption.color}30`,
                       backgroundColor: `${currentQaOption.color}10`,
                     }"
+                    @click="showModeSelector = true"
                   >
                     <div
                       :class="currentQaOption.icon"
@@ -2495,6 +2538,12 @@ const handleHistoryClick = async (item: any) => {
                       class="font-medium ml-1"
                     >
                       | {{ selectedDatasource.name }}
+                    </span>
+                    <span
+                      v-if="currentQaOption.value === 'KNOWLEDGE_QA' && selectedKnowledgeBase"
+                      class="font-medium ml-1"
+                    >
+                      | {{ selectedKnowledgeBase.name }}
                     </span>
                     <div
                       class="i-hugeicons:cancel-01 text-14 ml-1 cursor-pointer opacity-60 hover:opacity-100"
@@ -2578,6 +2627,63 @@ const handleHistoryClick = async (item: any) => {
                             >
                               <div class="i-hugeicons:database-01 text-24 opacity-20"></div>
                               <span class="text-13">暂无可用数据源</span>
+                            </div>
+                          </div>
+                        </div>
+                      </n-popover>
+
+                      <!-- 知识库问答弹窗 -->
+                      <n-popover
+                        v-if="opt.value === 'KNOWLEDGE_QA'"
+                        v-model:show="showKnowledgeBasePopover"
+                        trigger="manual"
+                        placement="top"
+                        :show-arrow="false"
+                        class="!p-0"
+                        style="padding: 0;"
+                        @clickoutside="showKnowledgeBasePopover = false"
+                      >
+                        <template #trigger>
+                          <div
+                            class="mode-icon-btn"
+                            :class="{ active: qa_type === opt.value || showKnowledgeBasePopover }"
+                            :style="{
+                              '--active-color': opt.color,
+                              '--active-bg': `${opt.color}15`,
+                            }"
+                            @click.stop="showKnowledgeBasePopover = true"
+                          >
+                            <div
+                              :class="opt.icon"
+                              class="text-14"
+                              :style="{ color: opt.color }"
+                            ></div>
+                            <span class="mode-icon-label">{{ opt.label }}</span>
+                            <div class="i-hugeicons:arrow-down-01 text-12 text-gray-400 ml-1"></div>
+                          </div>
+                        </template>
+                        <div class="flex flex-col min-w-[200px] max-w-[280px] bg-white rounded-xl shadow-2xl border border-gray-100 p-3">
+                          <div class="max-h-[360px] overflow-y-auto custom-scrollbar pr-1">
+                            <div
+                              v-for="kb in knowledgeBaseList"
+                              :key="kb.id"
+                              class="group flex items-center gap-2.5 px-3 py-2.5 mb-1.5 last:mb-0 hover:bg-[#EFF6FF] cursor-pointer rounded-lg transition-all duration-200 border border-transparent hover:border-[#BFDBFE]"
+                              :class="{ 'bg-[#EFF6FF] border-[#BFDBFE]': selectedKnowledgeBase?.id === kb.id }"
+                              @click="selectedKnowledgeBase = kb; showKnowledgeBasePopover = false"
+                            >
+                              <div class="flex-shrink-0 w-7 h-7 rounded-lg bg-gray-50 flex items-center justify-center group-hover:bg-white transition-colors">
+                                <div class="i-hugeicons:book-02 text-15 text-gray-400 group-hover:text-[#3b82f6]" :class="{ 'text-[#3b82f6]': selectedKnowledgeBase?.id === kb.id }"></div>
+                              </div>
+                              <span class="text-14 text-gray-700 font-medium group-hover:text-[#3b82f6] truncate flex-1 min-w-0" :class="{ 'text-[#3b82f6]': selectedKnowledgeBase?.id === kb.id }">
+                                {{ kb.name }}
+                              </span>
+                              <div v-if="selectedKnowledgeBase?.id === kb.id" class="flex-shrink-0">
+                                <div class="i-hugeicons:tick-02 text-15 text-[#3b82f6]"></div>
+                              </div>
+                            </div>
+                            <div v-if="!knowledgeBaseList.length" class="flex flex-col items-center justify-center py-10 text-gray-400 gap-2">
+                              <div class="i-hugeicons:book-02 text-24 opacity-20"></div>
+                              <span class="text-13">暂无可用知识库</span>
                             </div>
                           </div>
                         </div>
@@ -3111,7 +3217,7 @@ $shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
   letter-spacing: 0;
   border: 1px solid transparent;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: default;
+  cursor: pointer;
 
   .text-16 {
     font-size: 16px;

@@ -380,22 +380,22 @@ onMounted(() => {
 <style lang="scss" scoped>
 @use "@/styles/typography.scss" as *;
 .datasource-manager {
-  padding: 24px 32px;
+  padding: var(--space-2xl) 32px;
   height: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #f9fafb;
+  background-color: var(--c-bg);
 
   .header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 32px;
+    margin-bottom: var(--space-2xl);
 
     .title-section {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-md);
 
       .back-btn {
         width: 32px;
@@ -403,14 +403,14 @@ onMounted(() => {
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 8px;
+        border-radius: var(--radius-base);
         cursor: pointer;
         transition: all 0.2s;
-        color: #4b5563;
+        color: var(--c-text-muted);
 
         &:hover {
-          background-color: #f3f4f6;
-          color: #111827;
+          background-color: var(--c-surface-muted);
+          color: var(--c-text);
         }
       }
 
@@ -433,7 +433,7 @@ onMounted(() => {
     .actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--space-md);
 
       .search-input {
         width: 260px;
@@ -444,7 +444,7 @@ onMounted(() => {
   .content {
     flex: 1;
     overflow-y: auto;
-    padding-bottom: 24px;
+    padding-bottom: var(--space-xl);
   }
 
   .empty-container {
@@ -452,40 +452,40 @@ onMounted(() => {
     justify-content: center;
     align-items: center;
     min-height: 400px;
-    background: #fff;
-    border-radius: 12px;
-    border: 1px dashed #e5e7eb;
+    background: var(--c-surface);
+    border-radius: var(--radius-base);
+    border: 1px dashed var(--c-border-light);
   }
 
   .datasource-card {
     cursor: pointer;
-    transition: all 0.3s ease;
-    border: 1px solid #f3f4f6;
-    background: #fff;
-    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid var(--c-border-light);
+    background: var(--c-surface);
+    border-radius: var(--radius-base);
     overflow: hidden;
 
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgb(0 0 0 / 12%);
-      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-color: var(--c-border);
     }
 
     .card-body {
-      padding: 20px;
+      padding: var(--space-lg);
     }
 
     .card-top {
       display: flex;
       align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
 
       .icon-wrapper {
         width: 48px;
         height: 48px;
-        border-radius: 12px;
-        background: #f3f4f6;
+        border-radius: var(--radius-base);
+        background: var(--c-surface-muted);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -520,10 +520,10 @@ onMounted(() => {
           font-weight: $font-weight-medium;
           line-height: $line-height-sm;
           letter-spacing: $letter-spacing-wide;
-          color: $text-color-secondary;
-          background: #f3f4f6;
+          color: var(--c-text-muted);
+          background: var(--c-surface-muted);
           padding: 2px 8px;
-          border-radius: 999px;
+          border-radius: var(--radius-base);
         }
       }
 
@@ -534,16 +534,14 @@ onMounted(() => {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #d1d5db;
+          background: var(--c-border);
 
           &.success {
-            background: #10b981;
-            box-shadow: 0 0 0 4px rgb(16 185 129 / 10%);
+            background: var(--c-success);
           }
 
           &.failed {
-            background: #ef4444;
-            box-shadow: 0 0 0 4px rgb(239 68 68 / 10%);
+            background: var(--c-danger);
           }
         }
       }
@@ -554,8 +552,8 @@ onMounted(() => {
       font-weight: $font-weight-normal;
       line-height: $line-height-normal;
       letter-spacing: $letter-spacing-normal;
-      color: $text-color-secondary;
-      margin-bottom: 16px;
+      color: var(--c-text-muted);
+      margin-bottom: var(--space-lg);
       height: 42px;
       overflow: hidden;
       display: -webkit-box;
@@ -568,25 +566,25 @@ onMounted(() => {
     .card-meta {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
 
       .meta-item {
         display: flex;
         align-items: center;
-        font-size: 12px;
-        color: #4b5563;
+        font-size: var(--text-base);
+        color: var(--c-text-muted);
 
         .label {
-          color: #9ca3af;
+          color: var(--c-border);
           width: 48px;
         }
 
         .value {
           @include code-style;
-          background: #f9fafb;
+          background: var(--c-surface-muted);
           padding: 2px 6px;
-          border-radius: 4px;
+          border-radius: var(--radius-base);
         }
       }
     }
@@ -595,20 +593,20 @@ onMounted(() => {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 20px;
-      background: #f9fafb;
-      border-top: 1px solid #f3f4f6;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--c-surface-muted);
+      border-top: 1px solid var(--c-border-light);
 
       .stats {
         font-size: $font-size-sm;
         font-weight: $font-weight-normal;
         line-height: $line-height-sm;
         letter-spacing: $letter-spacing-normal;
-        color: $text-color-secondary;
+        color: var(--c-text-muted);
 
         .count {
           font-weight: $font-weight-semibold;
-          color: #111827;
+          color: var(--c-text);
           margin-right: 2px;
         }
       }

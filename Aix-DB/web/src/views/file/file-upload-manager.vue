@@ -138,7 +138,7 @@ const UploadWrapperItem = defineComponent({
       {
         status: 'failed',
         text: '解析失败',
-        icon: 'i-carbon:error c-red',
+        icon: 'i-carbon:error',
       },
       {
         status: 'success',
@@ -224,12 +224,12 @@ const UploadWrapperItem = defineComponent({
   render() {
     return (
       <div
-        class="relative w-200 px-16 py-5 b b-solid b-bgcolor rounded-8 group transition-all-300"
+        class="relative w-200 px-16 py-5 b b-solid b-[var(--c-border)] rounded-[var(--radius-base)] group transition-all-[var(--ease-out)] bg-[var(--c-surface)]"
         flex="~ gap-5 items-center"
       >
-        <div class="absolute z-1 top--9 right--9 group-hover:opacity-100 opacity-0 transition-all-300">
+        <div class="absolute z-1 top--9 right--9 group-hover:opacity-100 opacity-0 transition-all-[var(--ease-out)]">
           <div
-            class="text-20 c-info cursor-pointer i-famicons:remove-circle-outline transition-all-300 hover:c-primary"
+            class="text-20 c-[var(--c-text-muted)] cursor-pointer i-famicons:remove-circle-outline transition-all-[var(--ease-out)] hover:c-[var(--c-danger)]"
             onClick={this.removeFile}
           ></div>
         </div>
@@ -254,7 +254,7 @@ const UploadWrapperItem = defineComponent({
         </div>
         <div
           flex="1 ~ col gap-2"
-          class="min-w-0 text-13 overflow-x-hidden"
+          class="min-w-0 text-[var(--text-md)] overflow-x-hidden"
         >
           <n-ellipsis
             tooltip
@@ -266,14 +266,14 @@ const UploadWrapperItem = defineComponent({
           </n-ellipsis>
           <div
             flex="~ gap-3 items-center"
-            class="text-[#999]"
+            class="text-[var(--c-text-muted)]"
           >
             <span class={[
-              'text-12',
+              'text-[var(--text-sm)]',
               this.currentStatus?.icon,
             ]}
             ></span>
-            <span class="text-11">{ this.currentStatus?.text }</span>
+            <span class="text-[var(--text-sm)]">{ this.currentStatus?.text }</span>
           </div>
         </div>
       </div>

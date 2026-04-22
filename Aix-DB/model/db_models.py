@@ -160,3 +160,23 @@ class TDataTraining(Base):
     )
     enabled: Mapped[Optional[bool]] = mapped_column(Boolean, default=True, comment="是否启用")
     advanced_application: Mapped[Optional[int]] = mapped_column(BigInteger, comment="高级应用ID")
+
+
+class TKnowledgeBase(Base):
+    __tablename__ = "t_knowledge_base"
+    __table_args__ = {"comment": "知识库表"}
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    name: Mapped[str] = mapped_column(String(255), nullable=False, comment="知识库名称")
+    description: Mapped[Optional[str]] = mapped_column(Text, comment="描述")
+    doc_type: Mapped[Optional[str]] = mapped_column(String(50), default="document", comment="类型: document/faq/api")
+    dify_dataset_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, comment="Dify 知识库ID")
+    indexing_technique: Mapped[Optional[str]] = mapped_column(String(50), default="high_quality", comment="索引技术: high_quality/economy")
+    doc_count: Mapped[Optional[int]] = mapped_column(Integer, default=0, comment="文档数")
+    created_by: Mapped[Optional[str]] = mapped_column(String(255), comment="创建人")
+    create_time: Mapped[Optional[datetime.datetime]] = mapped_column(
+        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP"), comment="创建时间"
+    )
+    update_time: Mapped[Optional[datetime.datetime]] = mapped_column(
+        TIMESTAMP, server_default=text("CURRENT_TIMESTAMP"), comment="更新时间"
+    )

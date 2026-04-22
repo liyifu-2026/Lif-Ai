@@ -870,42 +870,42 @@ const zoomReset = () => graph && graph.zoom(1)
   width: 100%;
   height: 100%;
   position: relative;
-  background-color: #f5f6f7;
+  background-color: var(--c-surface-muted);
   overflow: hidden;
 }
 
 .zoom-controls {
   position: absolute;
-  right: 16px;
-  top: 16px;
+  right: var(--space-lg);
+  top: var(--space-lg);
   z-index: 10;
-  background: #fff;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
-  padding: 4px;
+  background: var(--c-surface);
+  border-radius: var(--radius-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: var(--space-xs);
   display: flex;
-  gap: 4px;
+  gap: var(--space-xs);
   align-items: center;
 }
 
 .save-btn {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
   z-index: 10;
 }
 
 .delete-hint {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: var(--space-lg);
   transform: translateX(-50%);
   z-index: 10;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--c-header);
   color: #fff;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 12px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-base);
+  font-size: var(--text-base);
   pointer-events: none;
   animation: fadeIn 0.3s ease;
 
@@ -913,8 +913,8 @@ const zoomReset = () => graph && graph.zoom(1)
     background: rgba(255, 255, 255, 0.2);
     padding: 2px 6px;
     border-radius: 3px;
-    font-family: monospace;
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
     margin: 0 2px;
   }
 }
@@ -949,14 +949,14 @@ const zoomReset = () => graph && graph.zoom(1)
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  color: #999;
+  font-size: var(--text-lg);
+  color: var(--c-text-muted);
   pointer-events: none;
   z-index: 1;
 }
 
 .container {
-  font-size: 14px;
+  font-size: var(--text-md);
   user-select: text;
   overflow: hidden;
   outline: none;
@@ -966,32 +966,31 @@ const zoomReset = () => graph && graph.zoom(1)
   min-width: 400px;
   width: 100%;
   height: 100%;
-  background-color: #f5f6f7;
+  background-color: var(--c-surface-muted);
 
   :deep(.x6-graph),
   :deep(.x6-graph-svg) {
     width: 100%;
     height: 100%;
-    // 启用硬件加速，优化大规模数据性能
     transform: translateZ(0);
     will-change: transform;
   }
 
   :deep(.x6-edge-tool) {
     cursor: pointer;
-    
+
     circle {
       transition: all 0.2s ease;
-      
+
       &:hover {
         r: 9 !important;
-        filter: drop-shadow(0 2px 4px rgba(255, 77, 79, 0.3));
+        filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.3));
       }
     }
   }
 
   :deep(.x6-node-tool) circle {
-    fill: #18a0ff !important;
+    fill: var(--c-accent) !important;
   }
 
   :deep(.x6-node) {
@@ -1002,28 +1001,27 @@ const zoomReset = () => graph && graph.zoom(1)
   :deep(.x6-edge) {
     cursor: pointer;
     transition: opacity 0.2s ease;
-    // 减少不必要的重绘
     vector-effect: non-scaling-stroke;
-    
+
     &:hover {
       opacity: 1 !important;
     }
   }
 
   :deep(.x6-edge-label) {
-    font-size: 12px;
+    font-size: var(--text-base);
     font-weight: 500;
-    fill: #666;
+    fill: var(--c-text-muted);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   :deep(.x6-edge-label rect) {
-    fill: #fff;
-    stroke: #E5E7EB;
+    fill: var(--c-surface);
+    stroke: var(--c-border-light);
     stroke-width: 1;
-    rx: 4;
-    ry: 4;
+    rx: var(--radius-base);
+    ry: var(--radius-base);
   }
 }
 
@@ -1035,6 +1033,6 @@ const zoomReset = () => graph && graph.zoom(1)
   stroke-dasharray: 8, 8;
   animation: flow-edge 1.5s linear infinite;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 2px rgba(24, 160, 255, 0.4));
+  filter: drop-shadow(0 0 2px rgba(30, 64, 175, 0.4));
 }
 </style>

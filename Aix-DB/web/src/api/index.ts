@@ -5,7 +5,7 @@
 /**
  * Event Stream 调用大模型接口 Ollama3 (Fetch 调用)
  */
-export async function createOllama3Stylized(text, qa_type, uuid, chat_id, file_list, datasource_id, selected_skills?) {
+export async function createOllama3Stylized(text, qa_type, uuid, chat_id, file_list, datasource_id, selected_skills?, dataset_id?) {
   const userStore = useUserStore()
   const token = userStore.getUserToken()
   const url = new URL(`${location.origin}/sanic/dify/get_answer`)
@@ -19,14 +19,6 @@ export async function createOllama3Stylized(text, qa_type, uuid, chat_id, file_l
   const timeoutId = setTimeout(() => {
     controller.abort()
   }, 36 * 60 * 1000) // 36分钟超时，需大于后端 TASK_TIMEOUT(30min)，超时链路：LLM(15min) < TASK(30min) < Sanic(35min) < 前端(36min)
-
-  // // 文件问答传文件url
-  // if (text.includes('表格数据')) {
-  //   text = `${businessStore.$state.file_url}|${text}`
-  // } else if (qa_type === 'FILEDATA_QA') {
-  //   // 表格问答默认带上文件url/key
-  //   text = `${businessStore.$state.file_url}|${text}`
-  // }
 
   const req = new Request(url, {
     mode: 'cors',
@@ -43,6 +35,7 @@ export async function createOllama3Stylized(text, qa_type, uuid, chat_id, file_l
       file_list,
       datasource_id,
       ...(selected_skills?.length ? { selected_skills } : {}),
+      ...(dataset_id ? { dataset_id } : {}),
     }),
     signal: controller.signal, // 添加超时信号
   })
@@ -401,3 +394,173 @@ export async function resumeChat(thread_id: string, user_input: string) {
 }
 
 // 数据源相关 API 请使用 `./datasource` 模块
+
+/**
+ * 查询知识库列表
+ */
+export async function query_knowledge_list(page = 1, limit = 20, keyword = '') {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/list`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      page,
+      limit,
+      keyword,
+    }),
+  })
+  return fetch(req)
+}
+
+/**
+ * 创建知识库
+ */
+export async function create_knowledge(data: {
+  name: string
+  description?: string
+  doc_type?: string
+  sync_to_dify?: boolean
+  indexing_technique?: string
+}) {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/create`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  })
+  return fetch(req)
+}
+
+/**
+ * 更新知识库
+ */
+export async function update_knowledge(data: {
+  id: number
+  name?: string
+  description?: string
+  doc_type?: string
+}) {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/update`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  })
+  return fetch(req)
+}
+
+/**
+ * 删除知识库
+ */
+export async function delete_knowledge(ids: number[]) {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/delete`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ ids }),
+  })
+  return fetch(req)
+}
+
+/**
+ * 查询知识库文档列表 (Dify)
+ */
+export async function list_knowledge_documents(dataset_id: string, page = 1, limit = 20, keyword = '') {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/documents/list`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ dataset_id, page, limit, keyword }),
+  })
+  return fetch(req)
+}
+
+/**
+ * 通过文本创建文档 (Dify)
+ */
+export async function create_document_by_text(dataset_id: string, name: string, text: string, indexing_technique = 'high_quality') {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/documents/create-text`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ dataset_id, name, text, indexing_technique }),
+  })
+  return fetch(req)
+}
+
+/**
+ * 上传文件创建文档 (Dify)
+ */
+export async function upload_document_file(dataset_id: string, file: File, indexing_technique = 'high_quality') {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/documents/upload`)
+  const formData = new FormData()
+  formData.append('dataset_id', dataset_id)
+  formData.append('file', file)
+  formData.append('indexing_technique', indexing_technique)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    },
+    body: formData,
+  })
+  return fetch(req)
+}
+
+/**
+ * 删除文档 (Dify)
+ */
+export async function delete_knowledge_document(dataset_id: string, document_id: string) {
+  const userStore = useUserStore()
+  const token = userStore.getUserToken()
+  const url = new URL(`${location.origin}/sanic/knowledge/documents/delete`)
+  const req = new Request(url, {
+    mode: 'cors',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ dataset_id, document_id }),
+  })
+  return fetch(req)
+}

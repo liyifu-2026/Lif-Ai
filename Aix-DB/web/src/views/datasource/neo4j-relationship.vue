@@ -112,7 +112,7 @@ const initGraph = (): Promise<void> => {
 }
 
 const initializeGraph = (container: HTMLElement, resolve: () => void, reject: (error: Error) => void) => {
-  import('@antv/x6').then(({ Graph, Shape }) => {
+  import('@antv/x6').then(({ Graph }) => {
     // 注册 Neo4j 风格的椭圆形节点
     Graph.registerNode(
       'neo4j-circle',
@@ -290,7 +290,7 @@ const getNeo4jData = async () => {
     const result = await response.json()
     if (result.code === 200) {
       const relations = result.data || []
-      
+
       if (!graph) {
         await initGraph()
       }
@@ -299,7 +299,7 @@ const getNeo4jData = async () => {
         message.error('图形未初始化，请重试')
         return
       }
-      
+
       if (!Array.isArray(relations) || relations.length === 0) {
         graph.clearCells()
         cells.value = []
@@ -308,7 +308,7 @@ const getNeo4jData = async () => {
       }
 
       // 构建节点和边的映射
-      const tableMap = new Map<string, { x: number; y: number }>()
+      const tableMap = new Map<string, { x: number, y: number }>()
       const edges: any[] = []
       const tableFields = new Map<string, Set<string>>()
 
@@ -351,22 +351,22 @@ const getNeo4jData = async () => {
       // 创建节点 - Neo4j 风格
       cells.value = []
       nodeIds.value = []
-      
+
       const tableArray = Array.from(tableMap.entries())
       tableArray.forEach(([tableName, pos], index) => {
         const nodeId = `neo4j_${tableName}`
         nodeIds.value.push(nodeId)
-        
+
         // 为每个节点分配不同的颜色
         const colorIndex = index % NODE_COLORS.length
         const nodeColor = NODE_COLORS[colorIndex]
         // 计算深色边框（将颜色变暗）
         const hex = nodeColor.replace('#', '')
-        const r = Math.max(0, parseInt(hex.substr(0, 2), 16) - 30)
-        const g = Math.max(0, parseInt(hex.substr(2, 2), 16) - 30)
-        const b = Math.max(0, parseInt(hex.substr(4, 2), 16) - 30)
+        const r = Math.max(0, Number.parseInt(hex.substr(0, 2), 16) - 30)
+        const g = Math.max(0, Number.parseInt(hex.substr(2, 2), 16) - 30)
+        const b = Math.max(0, Number.parseInt(hex.substr(4, 2), 16) - 30)
         const borderColor = `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`
-        
+
         // 使用椭圆形节点，Neo4j 风格
         const node = graph.createNode({
           id: nodeId,
@@ -403,7 +403,7 @@ const getNeo4jData = async () => {
       edges.forEach((edge) => {
         const fromNodeId = `neo4j_${edge.from}`
         const toNodeId = `neo4j_${edge.to}`
-        
+
         // 简化关系标签，只显示关系类型
         let relationLabel = 'REFERENCES'
         if (edge.fieldRelation) {
@@ -419,21 +419,23 @@ const getNeo4jData = async () => {
           ...edgeOption,
           source: { cell: fromNodeId },
           target: { cell: toNodeId },
-          labels: relationLabel ? [
-            {
-              attrs: {
-                text: {
-                  text: relationLabel,
+          labels: relationLabel
+            ? [
+                {
+                  attrs: {
+                    text: {
+                      text: relationLabel,
+                    },
+                  },
                 },
-              },
-            },
-          ] : [],
+              ]
+            : [],
         })
         cells.value.push(edgeNode)
       })
 
       graph.resetCells(cells.value)
-      
+
       await nextTick()
       setTimeout(() => {
         if (graph && cells.value.length > 0) {
@@ -719,34 +721,34 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   position: relative;
-  background-color: #f5f5f5; /* 参考 GraphVisualization 的背景色 */
+  background-color: var(--c-bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 15px;
+  padding: var(--space-lg);
 }
 
 .graph-container-wrapper {
   flex: 1;
-  background: white;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--c-surface);
+  border-radius: var(--radius-base);
+  padding: var(--space-lg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   min-height: 0;
   position: relative;
 }
 
 .zoom-controls {
   position: absolute;
-  right: 16px;
-  top: 16px;
+  right: var(--space-lg);
+  top: var(--space-lg);
   z-index: 10;
-  background: #fff;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
-  padding: 4px;
+  background: var(--c-surface);
+  border-radius: var(--radius-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: var(--space-xs);
   display: flex;
-  gap: 4px;
+  gap: var(--space-xs);
   align-items: center;
 }
 
@@ -759,14 +761,14 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  color: #999;
+  font-size: var(--text-lg);
+  color: var(--c-text-muted);
   pointer-events: none;
   z-index: 1;
 }
 
 .container {
-  font-size: 14px;
+  font-size: var(--text-md);
   user-select: text;
   overflow: hidden;
   outline: none;
@@ -776,7 +778,7 @@ onBeforeUnmount(() => {
   min-width: 400px;
   width: 100%;
   height: 100%;
-  background-color: #ffffff;
+  background-color: var(--c-surface);
 
   :deep(.x6-graph),
   :deep(.x6-graph-svg) {
@@ -787,19 +789,19 @@ onBeforeUnmount(() => {
   }
 
   :deep(.x6-node-tool) circle {
-    fill: #18a0ff !important;
+    fill: var(--c-accent) !important;
   }
 
   :deep(.x6-node) {
     cursor: move;
     filter: url("#filter-dropShadow-neo4j");
     transition: all 0.2s ease;
-    
+
     &:hover {
-      transform: scale(1.05);
+      transform: scale(1.02);
     }
   }
-  
+
   :deep(.x6-node-body) {
     transition: all 0.2s ease;
   }
@@ -808,39 +810,38 @@ onBeforeUnmount(() => {
     cursor: pointer;
     transition: opacity 0.2s ease;
     vector-effect: non-scaling-stroke;
-    
+
     &:hover {
       opacity: 1 !important;
     }
   }
 
   :deep(.x6-edge-label) {
-    font-size: 12px;
+    font-size: var(--text-base);
     font-weight: 500;
-    fill: #666;
+    fill: var(--c-text-muted);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   :deep(.x6-edge-label rect) {
-    fill: #fff;
-    stroke: #E5E7EB;
+    fill: var(--c-surface);
+    stroke: var(--c-border-light);
     stroke-width: 1;
-    rx: 4;
-    ry: 4;
+    rx: var(--radius-base);
+    ry: var(--radius-base);
   }
 }
 
-/* 节点信息面板样式 - 参考 GraphVisualization */
 .info-panel {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: var(--space-xl);
+  right: var(--space-xl);
   width: 320px;
   max-height: 500px;
-  background: white;
-  border-radius: 8px;
-  padding: 20px;
+  background: var(--c-surface);
+  border-radius: var(--radius-base);
+  padding: var(--space-xl);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   z-index: 100;
   overflow-y: auto;
@@ -850,24 +851,24 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--c-border-light);
 }
 
 .info-panel-header h3 {
   margin: 0;
-  color: #333;
-  font-size: 16px;
+  color: var(--c-text);
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
 .node-details {
-  color: #333;
+  color: var(--c-text);
 }
 
 .detail-item {
-  margin: 12px 0;
+  margin: var(--space-md) 0;
   display: flex;
   align-items: flex-start;
   line-height: 1.5;
@@ -875,38 +876,38 @@ onBeforeUnmount(() => {
 
 .detail-label {
   font-weight: 500;
-  color: #666;
+  color: var(--c-text-muted);
   min-width: 60px;
-  margin-right: 8px;
+  margin-right: var(--space-sm);
 }
 
 .detail-value {
-  color: #333;
+  color: var(--c-text);
   flex: 1;
 }
 
 .detail-section {
-  margin-top: 20px;
+  margin-top: var(--space-xl);
 }
 
 .detail-section h4 {
-  margin: 0 0 10px 0;
-  color: #555;
-  font-size: 14px;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--c-text-muted);
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
 .property-list {
   margin: 0;
-  padding-left: 20px;
+  padding-left: var(--space-xl);
   list-style: none;
 }
 
 .property-item {
-  margin: 8px 0;
+  margin: var(--space-sm) 0;
   line-height: 1.4;
-  padding: 6px 0;
-  border-bottom: 1px solid #f0f0f0;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--c-border-light);
 }
 
 .property-item:last-child {
@@ -915,28 +916,26 @@ onBeforeUnmount(() => {
 
 .property-key {
   font-weight: 500;
-  color: #666;
-  margin-right: 8px;
+  color: var(--c-text-muted);
+  margin-right: var(--space-sm);
 }
 
 .property-value {
-  color: #333;
-  font-family: 'Courier New', monospace;
-  font-size: 12px;
-  background: #f5f5f5;
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  background: var(--c-surface-muted);
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-base);
 }
 
-/* 响应式调整 */
 @media (max-width: 768px) {
   .info-panel {
     position: relative;
     top: auto;
     right: auto;
     width: 100%;
-    margin-top: 15px;
+    margin-top: var(--space-md);
   }
 }
 </style>
-

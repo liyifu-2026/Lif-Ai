@@ -26,12 +26,10 @@ class IntentEnum(Enum):
     意图分类 枚举
     """
 
+    KNOWLEDGE_QA = ("KNOWLEDGE_QA", "知识库问答")
     DATABASE_QA = ("DATABASE_QA", "数据问答")
-
     FILEDATA_QA = ("FILEDATA_QA", "表格问答")
-
     COMMON_QA = ("COMMON_QA", "智能问答")
-
     REPORT_QA = ("REPORT_QA", "深度搜索")
 
 

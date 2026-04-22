@@ -301,9 +301,11 @@ const bottomIcons = [
       <div class="header-section">
         <div class="logo-wrapper">
           <div class="page-title">
-            <span class="gradient-text">A</span>
+            <span class="gradient-text">Z</span>
+            <span class="gradient-text i-container">h</span>
+            <span class="gradient-text">i</span>
             <span class="gradient-text i-container">
-              i
+              N
               <svg
                 class="star-icon"
                 width="20"
@@ -340,7 +342,8 @@ const bottomIcons = [
                 />
               </svg>
             </span>
-            <span class="gradient-text">x</span>
+            <span class="gradient-text">a</span>
+            <span class="gradient-text">n</span>
           </div>
         </div>
       </div>
@@ -734,7 +737,7 @@ $shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
   position: relative;
   display: inline-flex;
   align-items: center;
-  font-size: 56px;
+  font-size: 40px;
   font-weight: 700;
   line-height: 1.1;
   height: auto;

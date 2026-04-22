@@ -1,12 +1,10 @@
 <script lang="ts" setup>
 import { useDialog } from 'naive-ui'
-import { computed, h, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { onMounted, ref } from 'vue'
 import { delete_model, fetch_model_list, set_default_model } from '@/api/aimodel'
 import LLMForm from '@/components/llm/llm-form.vue'
 
 const dialog = useDialog()
-const router = useRouter()
 
 const loading = ref(false)
 const modelList = ref<any[]>([])
@@ -74,24 +72,22 @@ const handleSuccess = () => {
   fetchData()
 }
 
-const handleBack = () => {
-  router.push('/')
-}
-
 const getSupplierName = (supplier: number) => {
   const map: Record<number, string> = {
-    1: 'OpenAI',
-    2: 'Azure OpenAI',
-    3: 'Ollama',
-    4: 'vLLM',
-    5: 'DeepSeek',
-    6: 'Qwen',
-    7: 'Moonshot',
-    8: 'ZhipuAI',
-    10: 'MiniMax',
-    9: 'Other',
+    1: 'OpenAI', 2: 'Azure OpenAI', 3: 'Ollama', 4: 'vLLM',
+    5: 'DeepSeek', 6: 'Qwen', 7: 'Moonshot', 8: 'ZhipuAI',
+    10: 'MiniMax', 9: 'Other',
   }
   return map[supplier] || 'Unknown'
+}
+
+const getSupplierColor = (supplier: number) => {
+  const colors: Record<number, string> = {
+    1: '#10a37f', 2: '#007abc', 3: '#ff6f00', 4: '#9d4edd',
+    5: '#0066cc', 6: '#7b2cbf', 7: '#0066cc', 8: '#10a37f',
+    10: '#00c4ff', 9: '#64748b',
+  }
+  return colors[supplier] || '#64748b'
 }
 
 onMounted(() => {
@@ -101,167 +97,119 @@ onMounted(() => {
 
 <template>
   <div class="llm-config">
-    <div class="header">
-      <div class="title-section">
-        <div
-          class="back-btn"
-          @click="handleBack"
-        >
-          <div class="i-hugeicons:arrow-left-01 text-24"></div>
+    <header class="config-header">
+      <div class="header-left">
+        <div class="header-accent"></div>
+        <div class="header-content">
+          <h1 class="page-title">大模型配置</h1>
+          <p class="page-subtitle">管理 AI 模型连接与参数设置</p>
         </div>
-        <h2>大模型配置</h2>
       </div>
-      <div class="actions">
+      <div class="header-actions">
         <n-input
           v-model:value="keywords"
-          placeholder="搜索模型"
+          placeholder="搜索模型..."
+          clearable
           class="search-input"
           @keyup.enter="fetchData"
         >
           <template #prefix>
-            <div class="i-carbon-search"></div>
+            <span class="i-ri:search-line"></span>
           </template>
         </n-input>
-        <n-button
-          secondary
-          @click="fetchData"
-        >
+        <n-button secondary @click="fetchData">
           <template #icon>
-            <div class="i-carbon-renew"></div>
+            <span class="i-ri:refresh-line"></span>
           </template>
         </n-button>
-        <n-button
-          type="primary"
-          @click="handleAdd"
-        >
+        <n-button type="primary" @click="handleAdd">
           <template #icon>
-            <div class="i-carbon-add"></div>
+            <span class="i-ri:add-line"></span>
           </template>
           添加模型
         </n-button>
       </div>
-    </div>
+    </header>
 
     <n-spin :show="loading">
-      <div
-        v-if="modelList.length > 0"
-        class="content"
-      >
-        <n-grid
-          :x-gap="24"
-          :y-gap="24"
-          cols="1 600:2 900:3 1200:4"
+      <div v-if="modelList.length > 0" class="model-grid">
+        <article
+          v-for="item in modelList"
+          :key="item.id"
+          class="model-card"
         >
-          <n-grid-item
-            v-for="item in modelList"
-            :key="item.id"
-          >
-            <n-card
-              hoverable
-              class="model-card"
-              :bordered="false"
-              content-style="padding: 0;"
-            >
-              <div class="card-body">
-                <div class="card-top">
-                  <div class="icon-wrapper">
-                    <div class="i-carbon-ai-status text-24"></div>
-                  </div>
-                  <div class="info">
-                    <div class="name-row">
-                      <h3
-                        class="name"
-                        :title="item.name"
-                      >
-                        {{ item.name }}
-                      </h3>
-                      <n-tag
-                        v-if="item.default_model"
-                        type="success"
-                        size="small"
-                        round
-                      >
-                        默认
-                      </n-tag>
-                    </div>
-                    <span class="supplier">{{ getSupplierName(item.supplier) }}</span>
-                  </div>
-                </div>
+          <div class="card-header">
+            <div class="model-icon" :style="{ background: getSupplierColor(item.supplier) + '15' }">
+              <span class="i-ri:ai-generate" :style="{ color: getSupplierColor(item.supplier) }"></span>
+            </div>
+            <div class="model-info">
+              <h3 class="model-name">{{ item.name }}</h3>
+              <span class="supplier-badge" :style="{ background: getSupplierColor(item.supplier) + '15', color: getSupplierColor(item.supplier) }">
+                {{ getSupplierName(item.supplier) }}
+              </span>
+            </div>
+            <n-tag v-if="item.default_model" type="success" size="small" round class="default-tag">
+              <template #icon>
+                <span class="i-ri:check-line"></span>
+              </template>
+              默认
+            </n-tag>
+          </div>
 
-                <div class="card-meta">
-                  <div class="meta-item">
-                    <span class="label">模型类型</span>
-                    <span class="value">{{ item.model_type === 1 ? '大语言模型' : (item.model_type === 2 ? 'Embedding' : 'Rerank') }}</span>
-                  </div>
-                  <div class="meta-item">
-                    <span class="label">基础模型</span>
-                    <span
-                      class="value"
-                      :title="item.base_model"
-                    >{{ item.base_model }}</span>
-                  </div>
-                  <div class="meta-item">
-                    <span class="label">API域名</span>
-                    <span
-                      class="value"
-                      :title="item.api_domain"
-                    >{{ item.api_domain }}</span>
-                  </div>
-                </div>
-              </div>
+          <div class="card-meta">
+            <div class="meta-row">
+              <span class="meta-label">模型类型</span>
+              <span class="meta-value">{{ item.model_type === 1 ? '大语言模型' : item.model_type === 2 ? 'Embedding' : 'Rerank' }}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">基础模型</span>
+              <code class="meta-code" :title="item.base_model">{{ item.base_model }}</code>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">API 域名</span>
+              <code class="meta-code" :title="item.api_domain">{{ item.api_domain }}</code>
+            </div>
+          </div>
 
-              <div class="card-actions">
-                <div class="left-actions">
-                  <n-button
-                    v-if="!item.default_model && item.model_type === 1"
-                    size="small"
-                    text
-                    type="primary"
-                    @click.stop="handleSetDefault(item)"
-                  >
-                    设为默认模型
-                  </n-button>
-                </div>
-                <div class="right-actions">
-                  <n-button
-                    text
-                    size="small"
-                    @click.stop="handleEdit(item)"
-                  >
-                    编辑
-                  </n-button>
-                  <n-divider vertical />
-                  <n-button
-                    text
-                    size="small"
-                    type="error"
-                    @click.stop="handleDelete(item)"
-                  >
-                    删除
-                  </n-button>
-                </div>
-              </div>
-            </n-card>
-          </n-grid-item>
-        </n-grid>
-      </div>
-      <div
-        v-else
-        class="empty-container"
-      >
-        <n-empty
-          description="暂无模型配置"
-          size="large"
-        >
-          <template #extra>
+          <div class="card-actions">
             <n-button
+              v-if="!item.default_model && item.model_type === 1"
+              text
+              size="small"
               type="primary"
-              @click="handleAdd"
+              @click.stop="handleSetDefault(item)"
             >
-              添加模型
+              设为默认
             </n-button>
+            <n-button text size="small" @click.stop="handleEdit(item)">
+              <template #icon>
+                <span class="i-ri:edit-line"></span>
+              </template>
+              编辑
+            </n-button>
+            <n-divider vertical />
+            <n-button text size="small" type="error" @click.stop="handleDelete(item)">
+              <template #icon>
+                <span class="i-ri:delete-bin-line"></span>
+              </template>
+              删除
+            </n-button>
+          </div>
+        </article>
+      </div>
+
+      <div v-else class="empty-state">
+        <div class="empty-icon">
+          <span class="i-ri:ai-generate"></span>
+        </div>
+        <h3 class="empty-title">暂无模型配置</h3>
+        <p class="empty-desc">添加您的第一个 AI 模型以开始使用</p>
+        <n-button type="primary" @click="handleAdd">
+          <template #icon>
+            <span class="i-ri:add-line"></span>
           </template>
-        </n-empty>
+          添加模型
+        </n-button>
       </div>
     </n-spin>
 
@@ -275,194 +223,233 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 @use "@/styles/typography.scss" as *;
+
 .llm-config {
-  padding: 24px 32px;
   height: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #f9fafb;
+  background: var(--c-bg);
+  position: relative;
+  overflow: hidden;
 
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 32px;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 40%;
+    background: radial-gradient(ellipse at right top, rgba(var(--c-primary-rgb), 0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+}
 
-    .title-section {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+.config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 32px 40px;
+  position: relative;
+  z-index: 1;
+}
 
-      .back-btn {
-        width: 32px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: all 0.2s;
-        color: #4b5563;
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 
-        &:hover {
-          background-color: #f3f4f6;
-          color: #111827;
-        }
-      }
+.header-accent {
+  width: 4px;
+  height: 48px;
+  background: linear-gradient(180deg, var(--c-primary) 0%, rgba(var(--c-primary-rgb), 0.3) 100%);
+  border-radius: 2px;
+}
 
-      h2 {
-        @include h2-style;
-        margin: 0;
-        color: $heading-color;
-      }
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-
-      .search-input {
-        width: 260px;
-      }
-    }
+.header-content {
+  .page-title {
+    @include h2-style;
+    margin: 0 0 4px;
+    font-size: $font-size-2xl;
   }
 
-  .content {
-    flex: 1;
-    overflow-y: auto;
-    padding-bottom: 24px;
+  .page-subtitle {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: var(--c-text-muted);
+    font-weight: $font-weight-normal;
   }
+}
 
-  .empty-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 400px;
-    background: #fff;
-    border-radius: 12px;
-    border: 1px dashed #e5e7eb;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .search-input {
+    width: 240px;
   }
+}
 
-  .model-card {
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 1px solid #f3f4f6;
-    background: #fff;
-    border-radius: 12px;
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 0 40px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.model-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    border-color: var(--c-border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.model-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  .i-ri\:ai-generate {
+    font-size: 24px;
+  }
+}
+
+.model-info {
+  flex: 1;
+  min-width: 0;
+
+  .model-name {
+    margin: 0 0 8px;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: var(--c-text);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgb(0 0 0 / 12%);
-      border-color: transparent;
+  .supplier-badge {
+    display: inline-block;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+}
+
+.default-tag {
+  flex-shrink: 0;
+}
+
+.card-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: $font-size-sm;
+}
+
+.meta-label {
+  color: var(--c-text-muted);
+  width: 64px;
+  flex-shrink: 0;
+  font-weight: $font-weight-medium;
+}
+
+.meta-value {
+  color: var(--c-text-secondary);
+}
+
+.meta-code {
+  @include code-style;
+  background: var(--c-surface-muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-border-light);
+  margin-top: auto;
+}
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+
+  .empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: var(--c-surface-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+
+    .i-ri\:ai-generate {
+      font-size: 32px;
+      color: var(--c-text-muted);
     }
+  }
 
-    .card-body {
-      padding: 20px;
-    }
+  .empty-title {
+    margin: 0 0 8px;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: var(--c-text);
+  }
 
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 16px;
-
-      .icon-wrapper {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-        background: #e0e7ff;
-        color: #4f46e5;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
-      .info {
-        flex: 1;
-        min-width: 0;
-
-        .name-row {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 4px;
-
-          .name {
-            margin: 0;
-            font-size: $font-size-md;
-            font-weight: $font-weight-semibold;
-            line-height: $line-height-normal;
-            letter-spacing: $letter-spacing-tight;
-            color: $heading-color;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-          }
-        }
-
-        .supplier {
-          font-size: $font-size-sm;
-          font-weight: $font-weight-medium;
-          line-height: $line-height-sm;
-          letter-spacing: $letter-spacing-wide;
-          color: $text-color-secondary;
-          background: #f3f4f6;
-          padding: 2px 8px;
-          border-radius: 999px;
-        }
-      }
-    }
-
-    .card-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-
-      .meta-item {
-        display: flex;
-        align-items: center;
-        font-size: $font-size-sm;
-        font-weight: $font-weight-normal;
-        line-height: $line-height-sm;
-        letter-spacing: $letter-spacing-normal;
-        color: $text-color-secondary;
-        overflow: hidden;
-
-        .label {
-          color: $text-color-tertiary;
-          width: 60px;
-          flex-shrink: 0;
-        }
-
-        .value {
-          @include code-style;
-          background: #f9fafb;
-          padding: 2px 6px;
-          border-radius: 4px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-      }
-    }
-
-    .card-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 20px;
-      background: #f9fafb;
-      border-top: 1px solid #f3f4f6;
-
-      .right-actions {
-        display: flex;
-        align-items: center;
-      }
-    }
+  .empty-desc {
+    margin: 0 0 24px;
+    font-size: $font-size-sm;
+    color: var(--c-text-muted);
   }
 }
 </style>

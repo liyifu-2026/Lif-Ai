@@ -337,23 +337,22 @@ const deleteOne = (id: string) => {
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  background: #fff;
-  border: 1px solid #eef0f3;
-  border-radius: 14px;
-  transition: all 0.2s ease;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-base);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    border-color: #dfe4f1;
-    box-shadow: 0 8px 24px -10px rgb(31 41 55 / 25%);
+    border-color: var(--c-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   }
 
   &--checked {
-    border-color: #c7d2fe;
-    background: #f5f7ff;
+    border-color: var(--c-accent);
+    background: var(--c-surface-muted);
   }
-
 }
 
 .card__check {
@@ -365,7 +364,7 @@ const deleteOne = (id: string) => {
 .card__content {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-md);
   min-width: 0;
   cursor: pointer;
 }
@@ -373,24 +372,24 @@ const deleteOne = (id: string) => {
 .avatar {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: #f1f5f9;
+  border-radius: var(--radius-base);
+  background: var(--c-surface-muted);
   display: grid;
   place-items: center;
-  color: #94a3b8;
+  color: var(--c-border);
   transition: all 0.2s;
 }
 
 .card:hover .avatar {
-  background: #eef2ff;
-  color: #6366f1;
+  background: var(--c-accent);
+  color: #fff;
 }
 
 .card__text {
   flex: 1;
   min-width: 0;
-  font-size: 15px;
-  color: #1f2937;
+  font-size: var(--text-md);
+  color: var(--c-text);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -400,9 +399,9 @@ const deleteOne = (id: string) => {
 .card__time {
   width: 160px;
   text-align: right;
-  font-size: 13px;
-  color: #9ca3af;
-  padding-right: 8px;
+  font-size: var(--text-base);
+  color: var(--c-text-muted);
+  padding-right: var(--space-sm);
 }
 
 .card__actions {
@@ -422,14 +421,14 @@ const deleteOne = (id: string) => {
   height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-base);
   background: transparent;
-  color: #9ca3af;
+  color: var(--c-text-muted);
   transition: all 0.2s;
 
   &:hover {
-    background: #fef2f2;
-    color: #ef4444;
+    background: var(--c-danger);
+    color: #fff;
   }
 }
 
@@ -437,11 +436,11 @@ const deleteOne = (id: string) => {
   padding: 40px 0;
   display: grid;
   place-items: center;
-  gap: 12px;
-  color: #9ca3af;
-  font-size: 15px;
+  gap: var(--space-md);
+  color: var(--c-text-muted);
+  font-size: var(--text-md);
 
-  .i-hugeicons\\:file-02 {
+  .i-hugeicons\:file-02 {
     font-size: 52px;
     opacity: 0.6;
   }
@@ -449,8 +448,8 @@ const deleteOne = (id: string) => {
 
 .bottom-tip {
   text-align: center;
-  color: #9ca3af;
-  font-size: 13px;
+  color: var(--c-text-muted);
+  font-size: var(--text-base);
   padding: 10px 0;
 }
 
@@ -466,28 +465,26 @@ const deleteOne = (id: string) => {
   min-width: 26px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eef2ff;
-  color: #4338ca;
+  background: var(--c-accent);
+  color: #fff;
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--text-base);
 }
 
 .btn-danger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-sm);
   padding: 10px 18px;
-  border-radius: 12px;
-  background: #fef2f2;
-  color: #ef4444;
+  border-radius: var(--radius-base);
+  background: var(--c-danger);
+  color: #fff;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--text-md);
   transition: all 0.2s;
-  box-shadow: 0 6px 16px -10px rgb(239 68 68 / 50%);
 
   &:hover:not(:disabled) {
-    background: #fee2e2;
-    box-shadow: 0 10px 24px -12px rgb(239 68 68 / 55%);
+    background: #b91c1c;
   }
 
   &:active:not(:disabled) {
@@ -500,18 +497,16 @@ const deleteOne = (id: string) => {
   }
 }
 
-/* Scrollbar */
-
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e5e7eb;
+  background: var(--c-border-light);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d1d5db;
+  background: var(--c-border);
 }
 </style>

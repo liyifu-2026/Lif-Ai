@@ -88,5 +88,9 @@ watch(
 .container {
   width: 100%;
   height: 100%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-base);
+  overflow: hidden;
 }
 </style>

@@ -102,6 +102,7 @@ export const useBusinessStore = defineStore('business-store', {
         const qa_type = data.qa_type || this.qa_type
         const datasource_id = data.datasource_id
         const selected_skills = data.selected_skills
+        const dataset_id = data.dataset_id
         const processResponse = async (res) => {
           if (res.status === 401) {
             // 登录失效
@@ -248,7 +249,7 @@ export const useBusinessStore = defineStore('business-store', {
         }
 
         // 调用后端接口拿大模型结果
-        GlobalAPI.createOllama3Stylized(query_str, qa_type, uuid, chat_id, file_list, datasource_id, selected_skills)
+        GlobalAPI.createOllama3Stylized(query_str, qa_type, uuid, chat_id, file_list, datasource_id, selected_skills, dataset_id)
           .then(async (res) => resolve(await processResponse(res)))
           .catch((err) => {
             console.error('Request failed:', err)

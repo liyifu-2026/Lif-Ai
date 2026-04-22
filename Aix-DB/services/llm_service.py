@@ -22,6 +22,7 @@ from services.user_service import (
     decode_jwt_token,
     query_user_qa_record,
 )
+from services.knowledge_service import dify_retrieve, query_knowledge_list
 
 logger = logging.getLogger(__name__)
 
@@ -92,6 +93,9 @@ class LLMRequest:
             # 获取选中的技能列表
             selected_skills = req_obj.get("selected_skills")
 
+            # 获取知识库 ID（KNOWLEDGE_QA 专用）
+            dataset_id = req_obj.get("dataset_id")
+
             # 调用智能体
             if qa_type == IntentEnum.COMMON_QA.value[0]:
                 await common_agent.run_agent(
@@ -109,6 +113,13 @@ class LLMRequest:
                 await excel_agent.run_excel_agent(
                     cleaned_query, res, chat_id, uuid_str, token, file_list
                 )
+                return None
+
+            # 知识库问答：使用 RAG 检索知识库后调用 LLM
+            elif qa_type == IntentEnum.KNOWLEDGE_QA.value[0]:
+                if not dataset_id:
+                    raise MyException(SysCodeEnum.PARAM_ERROR, "请选择知识库")
+                await self._run_knowledge_qa(query, dataset_id, res, chat_id, uuid_str, token)
                 return None
             elif qa_type == IntentEnum.REPORT_QA.value[0]:
                 await deep_agent.run_agent(
@@ -657,3 +668,94 @@ async def stop_dify_chat(request, task_id, qa_type) -> dict:
                 f"Failed to stop chat. Status code: {response.status_code},Response body: {response.text}"
             )
             raise
+
+
+async def _run_knowledge_qa(self, query: str, dataset_id: str, res, chat_id: str, uuid_str: str, token: str):
+    """知识库问答：检索知识库后使用 LLM 生成答案"""
+    try:
+        # 1. 检索知识库
+        records = await dify_retrieve(dataset_id, query, top_k=3)
+
+        if not records:
+            await res.write(
+                "data:"
+                + json.dumps(
+                    {"data": {"messageType": "continue", "content": "抱歉，未在知识库中找到相关信息。"}, "dataType": "t02"},
+                    ensure_ascii=False,
+                )
+                + "\n\n"
+            )
+            await res.write(
+                "data:"
+                + json.dumps({"data": "DONE", "dataType": "t02"}, ensure_ascii=False)
+                + "\n\n"
+            )
+            return
+
+        # 2. 构建上下文
+        context_parts = []
+        for i, rec in enumerate(records, 1):
+            content = rec.get("content", "")
+            title = rec.get("title", f"文档 {i}")
+            score = rec.get("score", 0)
+            context_parts.append(f"【{title}】(相似度: {score:.2f}):\n{content}")
+        context = "\n\n".join(context_parts)
+
+        # 3. 构建 prompt
+        prompt = f"""请根据以下知识库内容回答用户的问题。如果知识库中没有相关信息，请如实告知。
+
+知识库内容：
+{context}
+
+用户问题：{query}
+
+请直接回答问题，无需额外说明："""
+
+        # 4. 调用 LLM 生成答案（流式）
+        from common.llm_util import get_llm
+        llm = get_llm()
+
+        full_answer = ""
+        async for chunk in llm.astream(prompt):
+            content = chunk.content
+            if content:
+                full_answer += content
+                await res.write(
+                    "data:"
+                    + json.dumps(
+                        {"data": {"messageType": "continue", "content": content}, "dataType": "t02"},
+                        ensure_ascii=False,
+                    )
+                    + "\n\n"
+                )
+
+        # 保存问答记录
+        if full_answer:
+            try:
+                await add_question_record(uuid_str, token, chat_id, query, full_answer, "KNOWLEDGE_QA", "", "")
+            except Exception as e:
+                logger.warning(f"保存问答记录失败: {e}")
+
+        await res.write(
+            "data:"
+            + json.dumps({"data": "DONE", "dataType": "t02"}, ensure_ascii=False)
+            + "\n\n"
+        )
+
+    except MyException:
+        raise
+    except Exception as e:
+        logger.error(f"知识库问答失败: {e}", exc_info=True)
+        await res.write(
+            "data:"
+            + json.dumps(
+                {"data": {"messageType": "continue", "content": f"处理请求时发生错误: {str(e)}"}, "dataType": "t02"},
+                ensure_ascii=False,
+            )
+            + "\n\n"
+        )
+        await res.write(
+            "data:"
+            + json.dumps({"data": "DONE", "dataType": "t02"}, ensure_ascii=False)
+            + "\n\n"
+        )

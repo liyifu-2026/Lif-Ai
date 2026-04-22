@@ -458,6 +458,7 @@ class LLMGetAnswerRequest(BaseModel):
     file_list: List[Dict] = Field(default_factory=list, description="文件列表")
     datasource_id: Optional[int] = Field(None, description="数据源ID")
     selected_skills: Optional[List[str]] = Field(None, description="选中的技能名称列表")
+    dataset_id: Optional[str] = Field(None, description="知识库ID (KNOWLEDGE_QA专用)")
 
 
 class ResumeChatRequest(BaseModel):
@@ -716,3 +717,41 @@ class EnableDataTrainingRequest(BaseModel):
     id: int = Field(description="ID")
     enabled: bool = Field(description="是否启用")
     enabled: bool = Field(description="是否启用")
+
+
+class KnowledgeBaseItem(BaseModel):
+    id: Optional[int] = Field(None, description="知识库ID")
+    name: str = Field(description="知识库名称")
+    description: Optional[str] = Field(None, description="描述")
+    doc_type: Optional[str] = Field("document", description="类型: document/faq/api")
+    dify_dataset_id: Optional[str] = Field(None, description="Dify 知识库ID")
+    indexing_technique: Optional[str] = Field("high_quality", description="索引技术")
+    doc_count: Optional[int] = Field(0, description="文档数")
+    created_by: Optional[str] = Field(None, description="创建人")
+    create_time: Optional[str] = Field(None, description="创建时间")
+    update_time: Optional[str] = Field(None, description="更新时间")
+
+
+class CreateKnowledgeBaseRequest(BaseModel):
+    name: str = Field(description="知识库名称")
+    description: Optional[str] = Field(None, description="描述")
+    doc_type: Optional[str] = Field("document", description="类型: document/faq/api")
+    sync_to_dify: Optional[bool] = Field(True, description="是否同步到 Dify")
+    indexing_technique: Optional[str] = Field("high_quality", description="索引技术: high_quality/economy")
+
+
+class UpdateKnowledgeBaseRequest(BaseModel):
+    id: int = Field(description="知识库ID")
+    name: Optional[str] = Field(None, description="知识库名称")
+    description: Optional[str] = Field(None, description="描述")
+    doc_type: Optional[str] = Field(None, description="类型")
+
+
+class DeleteKnowledgeBaseRequest(BaseModel):
+    ids: List[int] = Field(description="ID列表")
+
+
+class QueryKnowledgeBaseRequest(BaseModel):
+    page: int = Field(1, description="页码")
+    limit: int = Field(20, description="每页数量")
+    keyword: Optional[str] = Field(None, description="搜索关键词")

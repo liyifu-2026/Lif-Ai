@@ -49,7 +49,7 @@ const iconClass = computed(() => getFileIconClass(props.file.source_file_key))
 
 <template>
   <div
-    class="relative w-180 px-16 py-5 b b-solid b-bgcolor rounded-8 transition-all-300 bg-white h-45"
+    class="relative w-180 px-16 py-5 b b-solid b-[var(--c-border)] rounded-[var(--radius-base)] transition-all-[var(--ease-out)] bg-[var(--c-surface)] h-45"
     flex="~ gap-5 items-center"
   >
     <div class="size-30 ml--8">
@@ -62,12 +62,12 @@ const iconClass = computed(() => getFileIconClass(props.file.source_file_key))
     </div>
     <div
       flex="1 ~ col gap-2"
-      class="min-w-0 text-13 overflow-x-hidden"
+      class="min-w-0 text-[var(--text-md)] overflow-x-hidden"
     >
       <n-ellipsis
         :style="{
           'font-weight': '500',
-          'font-size': '14px',
+          'font-size': 'var(--text-lg)',
         }"
       >
         {{ fileName }}
@@ -75,9 +75,9 @@ const iconClass = computed(() => getFileIconClass(props.file.source_file_key))
 
       <div
         flex="~ gap-3 items-center"
-        class="text-[#999]"
+        class="text-[var(--c-text-muted)]"
       >
-        <span class="text-11">{{ props.file.file_size }}</span>
+        <span class="text-[var(--text-sm)]">{{ props.file.file_size }}</span>
       </div>
     </div>
   </div>
