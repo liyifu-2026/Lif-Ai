@@ -319,3 +319,783 @@ INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_w
 INFO     | 2026-04-23 00:21:24 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
 INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
 INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:08:09 | [PID:421826] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:08:09 | [PID:421826] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:08:10 | [PID:421826] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:08:18 | [PID:421826] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | Sanic v25.3.0
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | Goin' Fast @ http://0.0.0.0:18088
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | app: Aix-DB
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | mode: production, w/ 2 workers
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | server: sanic, HTTP/1.1
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | python: 3.11.15
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | platform: Linux-6.19.12-zen1-1-zen-x86_64-with-glibc2.43
+INFO     | 2026-04-23 02:08:19 | [PID:421826] | motd.py:69 | display() | packages: sanic-routing==23.12.0, sanic-ext==24.12.0
+INFO     | 2026-04-23 02:08:19 | [PID:421988] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:08:19 | [PID:421988] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:08:20 | [PID:421988] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:08:25 | [PID:421988] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:25 | [PID:421988] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:25 | [PID:421826] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:08:25 | [PID:421826] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:08:25 | [PID:421826] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:08:26 | [PID:422106] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:08:26 | [PID:422106] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:08:26 | [PID:422107] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:08:26 | [PID:422107] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:08:26 | [PID:422106] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:08:26 | [PID:422107] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:08:31 | [PID:422106] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:31 | [PID:422106] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:31 | [PID:422107] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:31 | [PID:422107] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:32 | [PID:422106] | runners.py:182 | _run_server_forever() | Starting worker [422106]
+INFO     | 2026-04-23 02:08:32 | [PID:422107] | runners.py:182 | _run_server_forever() | Starting worker [422107]
+INFO     | 2026-04-23 02:08:39 | [PID:422107] | runners.py:185 | _run_server_forever() | Stopping worker [422107]
+INFO     | 2026-04-23 02:08:39 | [PID:421826] | manager.py:389 | shutdown_signal() | Received signal SIGTERM. Shutting down.
+INFO     | 2026-04-23 02:08:39 | [PID:422106] | runners.py:185 | _run_server_forever() | Stopping worker [422106]
+INFO     | 2026-04-23 02:08:39 | [PID:421826] | manager.py:389 | shutdown_signal() | Received signal SIGTERM. Shutting down.
+ERROR    | 2026-04-23 02:08:39 | [PID:422106] | serve.py:143 | worker_serve() | [Errno 104] Connection reset by peer
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/serve.py", line 121, in worker_serve
+    return _serve_http_1(
+           ^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 304, in _serve_http_1
+    _run_server_forever(
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 190, in _run_server_forever
+    cleanup()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 299, in _cleanup
+    app.set_serving(False)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/app.py", line 2423, in set_serving
+    self.multiplexer.set_serving(serving)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/multiplexer.py", line 91, in set_serving
+    **self._state._state[self.name],
+      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ERROR    | 2026-04-23 02:08:39 | [PID:422107] | serve.py:143 | worker_serve() | [Errno 104] Connection reset by peer
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/serve.py", line 121, in worker_serve
+    return _serve_http_1(
+           ^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 304, in _serve_http_1
+    _run_server_forever(
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 190, in _run_server_forever
+    cleanup()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 299, in _cleanup
+    app.set_serving(False)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/app.py", line 2423, in set_serving
+    self.multiplexer.set_serving(serving)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/multiplexer.py", line 91, in set_serving
+    **self._state._state[self.name],
+      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ERROR    | 2026-04-23 02:08:39 | [PID:421826] | startup.py:1146 | serve() | Experienced exception while trying to serve
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/mixins/startup.py", line 1141, in serve
+    manager.run()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 195, in run
+    self.monitor()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 295, in monitor
+    cycle = self._poll_monitor()
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 455, in _poll_monitor
+    if self.monitor_subscriber.poll(0.1):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 257, in poll
+    return self._poll(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 440, in _poll
+    r = wait([self], timeout)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 948, in wait
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 391, in shutdown_signal
+    self.shutdown()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 397, in shutdown
+    process.terminate()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/process.py", line 108, in terminate
+    self.set_state(ProcessState.TERMINATED, force=True)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/process.py", line 56, in set_state
+    **self.worker_state[self.name],
+      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 391, in shutdown_signal
+    self.shutdown()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 397, in shutdown
+    process.terminate()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/process.py", line 108, in terminate
+    self.set_state(ProcessState.TERMINATED, force=True)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/process.py", line 56, in set_state
+    **self.worker_state[self.name],
+      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+INFO     | 2026-04-23 02:08:39 | [PID:421826] | startup.py:1151 | serve() | Server Stopped
+INFO     | 2026-04-23 02:08:46 | [PID:422524] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:08:46 | [PID:422524] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:08:47 | [PID:422524] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | Sanic v25.3.0
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | Goin' Fast @ http://0.0.0.0:18088
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | app: Aix-DB
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | mode: production, w/ 2 workers
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | server: sanic, HTTP/1.1
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | python: 3.11.15
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | platform: Linux-6.19.12-zen1-1-zen-x86_64-with-glibc2.43
+INFO     | 2026-04-23 02:08:54 | [PID:422524] | motd.py:69 | display() | packages: sanic-routing==23.12.0, sanic-ext==24.12.0
+INFO     | 2026-04-23 02:08:55 | [PID:422659] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:08:55 | [PID:422659] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:08:55 | [PID:422659] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:09:00 | [PID:422659] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:00 | [PID:422659] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:00 | [PID:422524] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:09:00 | [PID:422524] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:09:00 | [PID:422524] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:09:00 | [PID:422772] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:09:00 | [PID:422772] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:09:00 | [PID:422771] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:09:00 | [PID:422771] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:09:01 | [PID:422772] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:09:01 | [PID:422771] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:09:06 | [PID:422771] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:06 | [PID:422771] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:06 | [PID:422772] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:06 | [PID:422772] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:06 | [PID:422771] | runners.py:182 | _run_server_forever() | Starting worker [422771]
+INFO     | 2026-04-23 02:09:07 | [PID:422772] | runners.py:182 | _run_server_forever() | Starting worker [422772]
+INFO     | 2026-04-23 02:09:16 | [PID:422771] | runners.py:185 | _run_server_forever() | Stopping worker [422771]
+INFO     | 2026-04-23 02:09:16 | [PID:422772] | runners.py:185 | _run_server_forever() | Stopping worker [422772]
+INFO     | 2026-04-23 02:09:16 | [PID:422524] | manager.py:389 | shutdown_signal() | Received signal SIGTERM. Shutting down.
+ERROR    | 2026-04-23 02:09:16 | [PID:422772] | serve.py:143 | worker_serve() | [Errno 104] Connection reset by peer
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/serve.py", line 121, in worker_serve
+    return _serve_http_1(
+           ^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 304, in _serve_http_1
+    _run_server_forever(
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 190, in _run_server_forever
+    cleanup()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 299, in _cleanup
+    app.set_serving(False)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/app.py", line 2423, in set_serving
+    self.multiplexer.set_serving(serving)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/multiplexer.py", line 91, in set_serving
+    **self._state._state[self.name],
+      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ERROR    | 2026-04-23 02:09:16 | [PID:422771] | serve.py:143 | worker_serve() | [Errno 104] Connection reset by peer
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/serve.py", line 121, in worker_serve
+    return _serve_http_1(
+           ^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 304, in _serve_http_1
+    _run_server_forever(
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 190, in _run_server_forever
+    cleanup()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/server/runners.py", line 299, in _cleanup
+    app.set_serving(False)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/app.py", line 2423, in set_serving
+    self.multiplexer.set_serving(serving)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/multiplexer.py", line 91, in set_serving
+    **self._state._state[self.name],
+      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+ERROR    | 2026-04-23 02:09:16 | [PID:422524] | startup.py:1146 | serve() | Experienced exception while trying to serve
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/mixins/startup.py", line 1141, in serve
+    manager.run()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 195, in run
+    self.monitor()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 295, in monitor
+    cycle = self._poll_monitor()
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 455, in _poll_monitor
+    if self.monitor_subscriber.poll(0.1):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 257, in poll
+    return self._poll(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 440, in _poll
+    r = wait([self], timeout)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 948, in wait
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 391, in shutdown_signal
+    self.shutdown()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/manager.py", line 397, in shutdown
+    process.terminate()
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/process.py", line 108, in terminate
+    self.set_state(ProcessState.TERMINATED, force=True)
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sanic/worker/process.py", line 56, in set_state
+    **self.worker_state[self.name],
+      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<string>", line 2, in __getitem__
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/connection.py", line 395, in _recv
+    chunk = read(handle, remaining)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+INFO     | 2026-04-23 02:09:16 | [PID:422524] | startup.py:1151 | serve() | Server Stopped
+INFO     | 2026-04-23 02:09:44 | [PID:423604] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:09:44 | [PID:423604] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:09:45 | [PID:423604] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:09:52 | [PID:423604] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:52 | [PID:423604] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:52 | [PID:423604] | motd.py:148 | display() | 
+  ┌──────────────────────────────────────────────────────────────────────────────────┐
+  │                                  Sanic v25.3.0                                   │
+  │                        Goin' Fast @ http://0.0.0.0:18088                         │
+  ├───────────────────────┬──────────────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                                         │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers                       │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                                │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                                        │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with-glibc2.43 │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │ packages: sanic-routing==23.12.0, sanic-ext==24.12.0     │
+  │ [48;2;255;13;104m                     [0m │                                                          │
+  │ Build Fast. Run Fast. │                                                          │
+  └───────────────────────┴──────────────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 02:09:52 | [PID:423604] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 02:09:52 | [PID:423846] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:09:52 | [PID:423846] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:09:53 | [PID:423846] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:09:58 | [PID:423846] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:58 | [PID:423846] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:09:58 | [PID:423604] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:09:58 | [PID:423604] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:09:58 | [PID:423604] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:09:58 | [PID:424007] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:09:58 | [PID:424007] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:09:58 | [PID:424006] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:09:58 | [PID:424006] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:09:59 | [PID:424007] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:09:59 | [PID:424006] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:10:04 | [PID:424006] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:04 | [PID:424006] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:04 | [PID:424007] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:04 | [PID:424007] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:04 | [PID:424006] | runners.py:182 | _run_server_forever() | Starting worker [424006]
+INFO     | 2026-04-23 02:10:04 | [PID:424007] | runners.py:182 | _run_server_forever() | Starting worker [424007]
+INFO     | 2026-04-23 02:10:14 | [PID:423604] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 02:10:14 | [PID:424006] | runners.py:185 | _run_server_forever() | Stopping worker [424006]
+INFO     | 2026-04-23 02:10:14 | [PID:424007] | runners.py:185 | _run_server_forever() | Stopping worker [424007]
+INFO     | 2026-04-23 02:10:14 | [PID:424006] | runners.py:195 | _run_server_forever() | Worker complete [424006]
+INFO     | 2026-04-23 02:10:14 | [PID:424007] | runners.py:195 | _run_server_forever() | Worker complete [424007]
+INFO     | 2026-04-23 02:10:14 | [PID:423604] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 02:10:14 | [PID:423604] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [424006]
+INFO     | 2026-04-23 02:10:15 | [PID:424351] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:10:15 | [PID:424351] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:10:16 | [PID:424351] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:10:23 | [PID:424351] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:23 | [PID:424351] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:23 | [PID:424351] | motd.py:148 | display() | 
+  ┌──────────────────────────────────────────────────────────────────────────────────┐
+  │                                  Sanic v25.3.0                                   │
+  │                        Goin' Fast @ http://0.0.0.0:18088                         │
+  ├───────────────────────┬──────────────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                                         │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers                       │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                                │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                                        │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with-glibc2.43 │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │ packages: sanic-routing==23.12.0, sanic-ext==24.12.0     │
+  │ [48;2;255;13;104m                     [0m │                                                          │
+  │ Build Fast. Run Fast. │                                                          │
+  └───────────────────────┴──────────────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 02:10:23 | [PID:424351] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 02:10:23 | [PID:424508] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:10:23 | [PID:424508] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:10:24 | [PID:424508] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:10:28 | [PID:424508] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:28 | [PID:424508] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:29 | [PID:424351] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:10:29 | [PID:424351] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:10:29 | [PID:424351] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:10:29 | [PID:424671] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:10:29 | [PID:424670] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:10:29 | [PID:424671] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:10:29 | [PID:424670] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:10:29 | [PID:424670] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:10:29 | [PID:424671] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:10:34 | [PID:424670] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:34 | [PID:424671] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:34 | [PID:424670] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:34 | [PID:424671] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:10:35 | [PID:424671] | runners.py:182 | _run_server_forever() | Starting worker [424671]
+INFO     | 2026-04-23 02:10:35 | [PID:424670] | runners.py:182 | _run_server_forever() | Starting worker [424670]
+INFO     | 2026-04-23 02:10:50 | [PID:424671] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:10:53 | [PID:424670] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/login, Method: POST, Params: {}, JSON Body: {'username': 'admin', 'password': '123456'}, Response: {'code': 200, 'msg': 'ok', 'data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzc2OTY3ODUzfQ.E5p5lU6xlqYlDgjQ9rxouHfUjWZUaw1XXdHP03ypm0I'}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:10:56 | [PID:424670] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:10:56 | [PID:424671] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:10:56 | [PID:424670] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:10:56 | [PID:424671] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:10:56 | [PID:424671] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:11:17 | [PID:424670] | runners.py:185 | _run_server_forever() | Stopping worker [424670]
+INFO     | 2026-04-23 02:11:17 | [PID:424671] | runners.py:185 | _run_server_forever() | Stopping worker [424671]
+INFO     | 2026-04-23 02:11:17 | [PID:424670] | runners.py:195 | _run_server_forever() | Worker complete [424670]
+INFO     | 2026-04-23 02:11:17 | [PID:424671] | runners.py:195 | _run_server_forever() | Worker complete [424671]
+INFO     | 2026-04-23 02:11:17 | [PID:424351] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 02:11:17 | [PID:424351] | startup.py:1151 | serve() | Server Stopped
+INFO     | 2026-04-23 02:11:18 | [PID:424351] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 02:11:18 | [PID:424351] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [424670]
+INFO     | 2026-04-23 02:11:18 | [PID:424351] | manager.py:373 | kill() | Killing Sanic-Server-1-0 [424671]
+INFO     | 2026-04-23 02:11:22 | [PID:425744] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:11:22 | [PID:425744] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:11:23 | [PID:425744] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:11:33 | [PID:425940] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:11:33 | [PID:425940] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:11:34 | [PID:425940] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:11:41 | [PID:425940] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:41 | [PID:425940] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:41 | [PID:425940] | motd.py:148 | display() | 
+  ┌──────────────────────────────────────────────────────────────────────────────────┐
+  │                                  Sanic v25.3.0                                   │
+  │                        Goin' Fast @ http://0.0.0.0:18088                         │
+  ├───────────────────────┬──────────────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                                         │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers                       │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                                │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                                        │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with-glibc2.43 │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │ packages: sanic-routing==23.12.0, sanic-ext==24.12.0     │
+  │ [48;2;255;13;104m                     [0m │                                                          │
+  │ Build Fast. Run Fast. │                                                          │
+  └───────────────────────┴──────────────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 02:11:41 | [PID:425940] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 02:11:42 | [PID:426114] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:11:42 | [PID:426114] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:11:42 | [PID:426114] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:11:47 | [PID:426114] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:47 | [PID:426114] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:47 | [PID:425940] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:11:47 | [PID:425940] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:11:47 | [PID:425940] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:11:47 | [PID:426212] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:11:47 | [PID:426212] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:11:47 | [PID:426211] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:11:47 | [PID:426211] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:11:48 | [PID:426212] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:11:48 | [PID:426211] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:11:53 | [PID:426211] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:53 | [PID:426212] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:53 | [PID:426211] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:53 | [PID:426212] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:11:54 | [PID:426211] | runners.py:182 | _run_server_forever() | Starting worker [426211]
+INFO     | 2026-04-23 02:11:54 | [PID:426212] | runners.py:182 | _run_server_forever() | Starting worker [426212]
+INFO     | 2026-04-23 02:11:54 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:11:54 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:11:54 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:11:54 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:11:54 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:11:58 | [PID:426212] | llm_service.py:67 | exec_query() | query param: {"query": "你好", "chat_id": "32ea4e6a-8025-4d89-b7ca-9359180b7356", "uuid": "2e280d08-fd5d-46d4-8967-87c09a325b91", "qa_type": "COMMON_QA", "file_list": [], "datasource_id": null, "selected_skills": null}
+WARNING  | 2026-04-23 02:11:58 | [PID:426212] | enhanced_common_agent.py:133 | _init_mcp_client() | MCP_HUB_COMMON_QA_GROUP_URL 未配置，MCP 工具将不可用
+INFO     | 2026-04-23 02:12:03 | [PID:426212] | _client.py:1740 | _send_single_request() | HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+INFO     | 2026-04-23 02:12:12 | [PID:426212] | enhanced_common_agent.py:658 | run_agent() | add_user_record 返回 record_id=2, uuid_str=2e280d08-fd5d-46d4-8967-87c09a325b91, session_id=32ea4e6a-8025-4d89-b7ca-9359180b7356
+INFO     | 2026-04-23 02:13:02 | [PID:426212] | res_decorator.py:131 | http_res_wrapper() | Request Path: /user/dify_fead_back, Method: POST, Params: {}, JSON Body: {'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'rating': 'like'}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:03 | [PID:426211] | res_decorator.py:131 | http_res_wrapper() | Request Path: /user/dify_fead_back, Method: POST, Params: {}, JSON Body: {'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'rating': 'dislike'}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:03 | [PID:426212] | res_decorator.py:131 | http_res_wrapper() | Request Path: /user/dify_fead_back, Method: POST, Params: {}, JSON Body: {'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'rating': 'like'}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:10 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:10 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:10 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:10 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:10 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:16 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:16 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:16 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:16 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:16 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:51 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/skill/list, Method: GET, Params: {'scope': ['common']}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': [{'name': 'docx', 'description': "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.", 'path': '/home/leaif/opt/Lif-Ai/Aix-DB/agent/common/skills/docx', 'enabled': True}, {'name': 'frontend-design', 'description': 'Create distinctive, production-grade frontend interfaces with high design quality. Use when the user asks to build web components, pages, or applications and the visual direction matters as much as the code quality.', 'path': '/home/leaif/opt/Lif-Ai/Aix-DB/agent/common/skills/frontend-design', 'enabled': True}, {'name': 'pdf', 'description': 'Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.', 'path': '/home/leaif/opt/Lif-Ai/Aix-DB/agent/common/skills/pdf', 'enabled': True}, {'name': 'pptx', 'description': 'Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates, layouts, speaker notes, or comments. Trigger whenever the user mentions "deck," "slides," "presentation," or references a .pptx filename, regardless of what they plan to do with the content afterward. If a .pptx file needs to be opened, created, or touched, use this skill.', 'path': '/home/leaif/opt/Lif-Ai/Aix-DB/agent/common/skills/pptx', 'enabled': True}, {'name': 'web-access', 'description': '所有联网操作必须通过此 skill 处理，包括：搜索、网页抓取、登录后操作、网络交互等。 触发场景：用户要求搜索信息、查看网页内容、访问需要登录的网站、操作网页界面、抓取社交媒体内容（小红书、微博、推特等）、读取动态渲染页面、以及任何需要真实浏览器环境的网络任务。', 'path': '/home/leaif/opt/Lif-Ai/Aix-DB/agent/common/skills/web-access', 'enabled': True}, {'name': 'xlsx', 'description': 'Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like "the xlsx in my downloads") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.', 'path': '/home/leaif/opt/Lif-Ai/Aix-DB/agent/common/skills/xlsx', 'enabled': True}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:53 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:53 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:53 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:53 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:53 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:58 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:58 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:58 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:58 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:13:58 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:29 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:29 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:29 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:29 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:29 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:47 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:49 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:49 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:50 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:50 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:20:50 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:06 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/login, Method: POST, Params: {}, JSON Body: {'username': 'admin', 'password': '123456'}, Response: {'code': 200, 'msg': 'ok', 'data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzc2OTY4NDY2fQ.Lxfemk9SqxHEOd2LdbSLrtGP9CUUKSdQ58DEUjOJEms'}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:06 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:06 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:06 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:06 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:06 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:19 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:19 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:19 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:19 | [PID:426211] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:21:19 | [PID:426212] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:22:38 | [PID:426211] | runners.py:185 | _run_server_forever() | Stopping worker [426211]
+INFO     | 2026-04-23 02:22:38 | [PID:426212] | runners.py:185 | _run_server_forever() | Stopping worker [426212]
+INFO     | 2026-04-23 02:22:38 | [PID:426211] | runners.py:195 | _run_server_forever() | Worker complete [426211]
+INFO     | 2026-04-23 02:22:38 | [PID:426212] | runners.py:195 | _run_server_forever() | Worker complete [426212]
+INFO     | 2026-04-23 02:22:38 | [PID:425940] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 02:22:39 | [PID:425940] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 02:22:39 | [PID:425940] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [426211]
+INFO     | 2026-04-23 02:24:42 | [PID:442693] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:24:42 | [PID:442693] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:24:43 | [PID:442693] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:24:51 | [PID:442693] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:24:51 | [PID:442693] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:24:51 | [PID:442693] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 02:24:51 | [PID:442693] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 02:24:51 | [PID:442817] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:24:51 | [PID:442817] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:24:52 | [PID:442817] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:24:57 | [PID:442817] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:24:57 | [PID:442817] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:24:57 | [PID:442693] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:24:57 | [PID:442693] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:24:57 | [PID:442693] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:24:57 | [PID:442906] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:24:57 | [PID:442906] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:24:57 | [PID:442907] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:24:57 | [PID:442907] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:24:58 | [PID:442906] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:24:58 | [PID:442907] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:25:03 | [PID:442906] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:25:03 | [PID:442906] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:25:03 | [PID:442907] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:25:03 | [PID:442907] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:25:03 | [PID:442906] | runners.py:182 | _run_server_forever() | Starting worker [442906]
+INFO     | 2026-04-23 02:25:04 | [PID:442907] | runners.py:182 | _run_server_forever() | Starting worker [442907]
+INFO     | 2026-04-23 02:25:20 | [PID:442907] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:25:20 | [PID:442906] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:25:20 | [PID:442906] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:25:20 | [PID:442907] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:25:20 | [PID:442907] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:27:51 | [PID:442906] | runners.py:185 | _run_server_forever() | Stopping worker [442906]
+INFO     | 2026-04-23 02:27:51 | [PID:442693] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 02:27:51 | [PID:442907] | runners.py:185 | _run_server_forever() | Stopping worker [442907]
+INFO     | 2026-04-23 02:27:51 | [PID:442906] | runners.py:195 | _run_server_forever() | Worker complete [442906]
+INFO     | 2026-04-23 02:27:51 | [PID:442907] | runners.py:195 | _run_server_forever() | Worker complete [442907]
+INFO     | 2026-04-23 02:27:52 | [PID:442693] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 02:27:52 | [PID:442693] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [442906]
+INFO     | 2026-04-23 02:27:57 | [PID:444946] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:27:57 | [PID:444946] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:27:58 | [PID:444946] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:28:06 | [PID:444946] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:06 | [PID:444946] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:07 | [PID:444946] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 02:28:07 | [PID:444946] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 02:28:07 | [PID:445062] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:28:07 | [PID:445062] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:28:07 | [PID:445062] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:28:12 | [PID:445062] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:12 | [PID:445062] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:12 | [PID:444946] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 02:28:12 | [PID:444946] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 02:28:12 | [PID:444946] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 02:28:13 | [PID:445170] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:28:13 | [PID:445170] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:28:13 | [PID:445169] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:28:13 | [PID:445169] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:28:13 | [PID:445170] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:28:13 | [PID:445169] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:28:18 | [PID:445170] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:18 | [PID:445170] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:18 | [PID:445169] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:18 | [PID:445169] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:28:19 | [PID:445170] | runners.py:182 | _run_server_forever() | Starting worker [445170]
+INFO     | 2026-04-23 02:28:19 | [PID:445169] | runners.py:182 | _run_server_forever() | Starting worker [445169]
+INFO     | 2026-04-23 02:28:48 | [PID:445170] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:28:48 | [PID:445169] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:28:48 | [PID:445169] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:28:48 | [PID:445170] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:28:48 | [PID:445170] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:38:11 | [PID:445169] | runners.py:185 | _run_server_forever() | Stopping worker [445169]
+INFO     | 2026-04-23 02:38:11 | [PID:445170] | runners.py:185 | _run_server_forever() | Stopping worker [445170]
+INFO     | 2026-04-23 02:38:11 | [PID:445169] | runners.py:195 | _run_server_forever() | Worker complete [445169]
+INFO     | 2026-04-23 02:38:11 | [PID:445170] | runners.py:195 | _run_server_forever() | Worker complete [445170]
+INFO     | 2026-04-23 02:38:11 | [PID:444946] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 02:38:11 | [PID:444946] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 02:38:11 | [PID:444946] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [445169]
+INFO     | 2026-04-23 02:39:06 | [PID:453504] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:39:06 | [PID:453504] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:39:07 | [PID:453504] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:39:15 | [PID:453504] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:15 | [PID:453504] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:15 | [PID:453504] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 02:39:15 | [PID:453504] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 02:39:15 | [PID:453602] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:39:15 | [PID:453602] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:39:16 | [PID:453602] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:39:20 | [PID:453602] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:20 | [PID:453602] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+WARNING  | 2026-04-23 02:39:21 | [PID:453504] | connectionpool.py:868 | urlopen() | Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f316ebbb590>: Failed to establish a new connection: [Errno 111] Connection refused')': /filedata?location=
+WARNING  | 2026-04-23 02:39:21 | [PID:453504] | connectionpool.py:868 | urlopen() | Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f316eb8eb90>: Failed to establish a new connection: [Errno 111] Connection refused')': /filedata?location=
+WARNING  | 2026-04-23 02:39:22 | [PID:453504] | connectionpool.py:868 | urlopen() | Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f316ebabbd0>: Failed to establish a new connection: [Errno 111] Connection refused')': /filedata?location=
+WARNING  | 2026-04-23 02:39:23 | [PID:453504] | connectionpool.py:868 | urlopen() | Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f316eb57f50>: Failed to establish a new connection: [Errno 111] Connection refused')': /filedata?location=
+WARNING  | 2026-04-23 02:39:27 | [PID:453504] | connectionpool.py:868 | urlopen() | Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f316ea03810>: Failed to establish a new connection: [Errno 111] Connection refused')': /filedata?location=
+WARNING  | 2026-04-23 02:39:27 | [PID:453504] | serv.py:88 | init_minio() | ⚠️ [SERV] MinIO initialization failed: HTTPConnectionPool(host='127.0.0.1', port=9000): Max retries exceeded with url: /filedata?location= (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f316ea1c550>: Failed to establish a new connection: [Errno 111] Connection refused')). File upload features may not work.
+INFO     | 2026-04-23 02:39:27 | [PID:453737] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:39:27 | [PID:453737] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:39:27 | [PID:453738] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 02:39:27 | [PID:453738] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 02:39:28 | [PID:453738] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:39:28 | [PID:453737] | db_connection_pool.py:62 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 02:39:34 | [PID:453738] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:34 | [PID:453738] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:34 | [PID:453737] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:34 | [PID:453737] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 02:39:35 | [PID:453738] | runners.py:182 | _run_server_forever() | Starting worker [453738]
+INFO     | 2026-04-23 02:39:35 | [PID:453737] | runners.py:182 | _run_server_forever() | Starting worker [453737]
+INFO     | 2026-04-23 02:40:47 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:40:49 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/login, Method: POST, Params: {}, JSON Body: {'username': 'admin', 'password': '123456'}, Response: {'code': 200, 'msg': 'ok', 'data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzc2OTY5NjQ5fQ.KggJdrWySv5kD9bb5JrKojN4QgRA6925bYKVKaYuOHU'}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:40:53 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:40:53 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:40:53 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:40:53 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:40:53 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:00 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:00 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:00 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:00 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:00 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:30 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:30 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:30 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:30 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:41:30 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:42 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:43 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:44 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'name': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'id': 1, 'userName': 'admin', 'password': '$2b$12$rmnFss1KlnSgcRKCv/Q8e.cSeK2OpV9qPg.7TFc7QyCAxdJEnEfDK', 'mobile': None, 'role': 'admin', 'createTime': '2024-01-15 15:30:00', 'updateTime': '2024-01-15 15:30:00'}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:46 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:46 | [PID:453737] | res_decorator.py:131 | http_res_wrapper() | Request Path: /terminology/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'word': ''}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:46 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:46 | [PID:453738] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/data-training/page/1/10, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:47 | [PID:453737] | local_embedding.py:108 | _get_local_embedding_model() | Using local model path: ./models/models--shibing624--text2vec-base-chinese/snapshots/183bb99aa7af74355fb58d16edf8c13ae7c5433e
+INFO     | 2026-04-23 02:47:47 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'name': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'id': 1, 'userName': 'admin', 'password': '$2b$12$rmnFss1KlnSgcRKCv/Q8e.cSeK2OpV9qPg.7TFc7QyCAxdJEnEfDK', 'mobile': None, 'role': 'admin', 'createTime': '2024-01-15 15:30:00', 'updateTime': '2024-01-15 15:30:00'}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:48 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:50 | [PID:453737] | SentenceTransformer.py:227 | __init__() | Load pretrained SentenceTransformer: ./models/models--shibing624--text2vec-base-chinese/snapshots/183bb99aa7af74355fb58d16edf8c13ae7c5433e
+ERROR    | 2026-04-23 02:47:50 | [PID:453737] | local_embedding.py:182 | _get_local_embedding_model() | Failed to load local embedding model: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/common/local_embedding.py", line 155, in _get_local_embedding_model
+    _embedding_model = HuggingFaceEmbeddings(
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/langchain_huggingface/embeddings/huggingface.py", line 97, in __init__
+    self._client = model_cls(
+                   ^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sentence_transformers/SentenceTransformer.py", line 327, in __init__
+    modules, self.module_kwargs = self._load_sbert_model(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sentence_transformers/SentenceTransformer.py", line 2245, in _load_sbert_model
+    modules_config = json.load(fIn)
+                     ^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+INFO     | 2026-04-23 02:47:50 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/embedding-migration/model-info, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': {'model_type': 'offline', 'model_name': 'shibing624/text2vec-base-chinese', 'dimension': 768}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:56 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:47:57 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:06 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:06 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'name': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'id': 1, 'userName': 'admin', 'password': '$2b$12$rmnFss1KlnSgcRKCv/Q8e.cSeK2OpV9qPg.7TFc7QyCAxdJEnEfDK', 'mobile': None, 'role': 'admin', 'createTime': '2024-01-15 15:30:00', 'updateTime': '2024-01-15 15:30:00'}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:07 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /ds_permission/list, Method: POST, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:08 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:08 | [PID:453737] | res_decorator.py:131 | http_res_wrapper() | Request Path: /terminology/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'word': ''}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:09 | [PID:453738] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/data-training/page/1/10, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:09 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:48:11 | [PID:453737] | local_embedding.py:108 | _get_local_embedding_model() | Using local model path: ./models/models--shibing624--text2vec-base-chinese/snapshots/183bb99aa7af74355fb58d16edf8c13ae7c5433e
+INFO     | 2026-04-23 02:48:11 | [PID:453737] | SentenceTransformer.py:227 | __init__() | Load pretrained SentenceTransformer: ./models/models--shibing624--text2vec-base-chinese/snapshots/183bb99aa7af74355fb58d16edf8c13ae7c5433e
+ERROR    | 2026-04-23 02:48:11 | [PID:453737] | local_embedding.py:182 | _get_local_embedding_model() | Failed to load local embedding model: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/common/local_embedding.py", line 155, in _get_local_embedding_model
+    _embedding_model = HuggingFaceEmbeddings(
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/langchain_huggingface/embeddings/huggingface.py", line 97, in __init__
+    self._client = model_cls(
+                   ^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sentence_transformers/SentenceTransformer.py", line 327, in __init__
+    modules, self.module_kwargs = self._load_sbert_model(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Lif-Ai/Aix-DB/.venv/lib/python3.11/site-packages/sentence_transformers/SentenceTransformer.py", line 2245, in _load_sbert_model
+    modules_config = json.load(fIn)
+                     ^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+INFO     | 2026-04-23 02:48:11 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/embedding-migration/model-info, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': {'model_type': 'offline', 'model_name': 'shibing624/text2vec-base-chinese', 'dimension': 768}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:02 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:02 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:02 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:02 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:02 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:20 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:20 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:20 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:20 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 02:57:20 | [PID:453738] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 03:01:58 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2e280d08-fd5d-46d4-8967-87c09a325b91', 'question': '你好', 'chat_id': '32ea4e6a-8025-4d89-b7ca-9359180b7356', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}, {'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=2, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 03:01:58 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 03:01:58 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 03:01:58 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 03:01:58 | [PID:453737] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]

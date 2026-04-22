@@ -2735,37 +2735,40 @@ const handleHistoryClick = async (item: any) => {
 @use "sass:color";
 
 // ============================================
-// 设计系统变量 - 与 default-page.vue 保持一致
+// 工业企业风设计系统变量 - Industrial Design System
 // ============================================
-$font-family-base: "Inter", "SF Pro Display", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-$font-family-display: "Inter", "SF Pro Display", -apple-system, blinkmacsystemfont, sans-serif;
 
-// 主题色系
-$primary-color: #6366f1;
-$primary-light: #818cf8;
-$primary-dark: #4f46e5;
-$primary-bg: rgb(99 102 241 / 8%);
-$primary-border: rgb(99 102 241 / 20%);
+// 字体
+$font-family-base: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+$font-family-display: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-// 中性色
-$text-primary: #1e293b;
+// 主题色系 - 工业蓝
+$primary-color: #1e40af;
+$primary-light: #2563eb;
+$primary-dark: #1e3a8a;
+$primary-bg: rgba(30, 64, 175, 8%);
+$primary-border: rgba(30, 64, 175, 20%);
+
+// 中性色 - 工业灰
+$text-primary: #1f2937;
 $text-secondary: #64748b;
-$text-muted: #94a3b8;
-$border-color: #e2e8f0;
-$bg-subtle: #f8fafc;
-$bg-sidebar: #fafbfc;
+$text-muted: #6b7280;
+$border-color: #d1d5db;
+$bg-subtle: #f8f9fa;
+$bg-sidebar: #f9fafb;
 
-// 圆角
-$radius-sm: 8px;
-$radius-md: 12px;
-$radius-lg: 16px;
-$radius-xl: 20px;
+// 统一圆角 - 4px 工业硬朗感
+$radius-sm: 4px;
+$radius-md: 4px;
+$radius-lg: 4px;
+$radius-xl: 4px;
 $radius-full: 9999px;
 
-// 阴影
-$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 5%);
-$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
-$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+// 阴影 - 极弱投影
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 2px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
 
 // ============================================
 // 侧边栏样式
@@ -2773,23 +2776,15 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 
 .qianwen-sidebar {
   background-color: $bg-sidebar;
-
-  // border-right: 0.1px solid rgba(0, 0, 0, 0.06) !important;
-
   font-family: $font-family-base;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  // Firefox 滚动条样式（置于嵌套规则之前，避免 mixed-decls 警告）
-
   scrollbar-width: thin;
   scrollbar-color: rgb(138 138 138 / 20%) transparent;
 
   * {
     font-family: $font-family-base;
   }
-
-  // 滚动条样式
 
   &::-webkit-scrollbar {
     width: 4px;
@@ -2830,14 +2825,14 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 }
 
 .history-item {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: $font-family-base;
   font-weight: 400;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizelegibility;
-  border-radius: $radius-md;
+  border-radius: $radius-sm;
 
   * {
     font-family: $font-family-base;
@@ -3057,18 +3052,18 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   width: 100%;
   max-width: 880px;
   background-color: #fff;
-  border-radius: $radius-xl;
-  box-shadow: $shadow-lg;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
   border: 1px solid $border-color;
   padding: 12px 18px;
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:focus-within {
-    border-color: $primary-light;
-    box-shadow: $shadow-lg, 0 0 0 3px $primary-bg;
+    border-color: $primary-color;
+    box-shadow: $shadow-sm, 0 0 0 2px $primary-border;
   }
 }
 
@@ -3090,9 +3085,9 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  border-radius: 14px;
+  border-radius: $radius-sm;
   background: #f0edff;
-  color: #7e6bf2;
+  color: $primary-color;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
@@ -3108,14 +3103,14 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: $radius-full;
+  border-radius: $radius-sm;
   font-family: $font-family-base;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;
   border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: default;
 
   .text-16 {
@@ -3128,14 +3123,14 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: $radius-full;
+  border-radius: $radius-sm;
   font-family: $font-family-base;
   font-size: 13px;
   color: $text-secondary;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   background-color: $bg-subtle;
-  border: 1px solid transparent;
+  border: 1px solid $border-color;
 
   .text-14 {
     font-size: 16px;
@@ -3145,7 +3140,7 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   &:hover {
     background-color: color.adjust($bg-subtle, $lightness: -3%);
     color: $text-primary;
-    border-color: $border-color;
+    border-color: $primary-light;
 
     .text-14 {
       transform: scale(1.1);
@@ -3155,7 +3150,7 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   &.active {
     color: var(--active-color);
     background-color: var(--active-bg);
-    border-color: transparent;
+    border-color: var(--active-color);
   }
 }
 
@@ -3229,14 +3224,14 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 .send-btn-circle {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  border-radius: $radius-sm;
+  background: $primary-color;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba($primary-color, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: $shadow-sm;
   border: none;
   padding: 0;
   outline: none;
@@ -3246,12 +3241,12 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   }
 
   &:hover:not(.disabled) {
-    transform: scale(1.08) translateY(-1px);
-    box-shadow: 0 6px 16px rgba($primary-color, 0.45);
+    background: $primary-light;
+    transform: translateY(-1px);
   }
 
   &:active:not(.disabled) {
-    transform: scale(0.95);
+    transform: translateY(0);
   }
 
   &.disabled {
@@ -3259,7 +3254,7 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
     cursor: not-allowed;
     box-shadow: none;
 
-    .i-hugeicons\\:arrow-up-01 {
+.i-hugeicons\:arrow-up-01 {
       color: $text-muted;
     }
   }
@@ -3273,7 +3268,6 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   text-align: center;
   letter-spacing: 0;
 }
-
 
 /* Existing Styles */
 
@@ -3436,19 +3430,19 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 }
 
 // ============================================
-// 动画
+// 动画 - 工业级克制动效
 // ============================================
 
 .list-move,
 .list-enter-active,
 .list-leave-active {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .list-enter-from,
 .list-leave-to {
   opacity: 0;
-  transform: translateX(-16px);
+  transform: translateX(-12px);
 }
 
 .list-leave-active {
@@ -3458,7 +3452,7 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 
 .page-fade-enter-active,
 .page-fade-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .page-fade-enter-from {
@@ -3473,7 +3467,7 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
 .fade-enter-from,
@@ -3496,17 +3490,17 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: $radius-sm;
   border: 1px solid $border-color;
   background-color: #fff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 
   &.selected,
   &:hover {
-    border-color: $primary-light;
-    box-shadow: 0 0 0 3px $primary-bg;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 2px $primary-border;
   }
 }
 

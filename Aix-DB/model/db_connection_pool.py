@@ -38,7 +38,13 @@ class DBConnectionPool:
                 return
 
             # 获取数据库连接URI，如果环境变量不存在则使用默认值
-            database_uri = os.getenv("SQLALCHEMY_DATABASE_URI", "postgresql+psycopg2://aix_db:1@127.0.0.1:5432/aix_db")
+            db_user = os.getenv("DB_USER", "aix_db")
+            db_pass = os.getenv("DB_PASSWORD", "1")
+            db_host = os.getenv("DB_HOST", "127.0.0.1")
+            db_port = os.getenv("DB_PORT", "5432")
+            db_name = os.getenv("DB_NAME", "aix_db")
+            default_uri = f"postgresql+psycopg2://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}"
+            database_uri = os.getenv("SQLALCHEMY_DATABASE_URI", default_uri)
 
             self.engine = create_engine(
                 database_uri,

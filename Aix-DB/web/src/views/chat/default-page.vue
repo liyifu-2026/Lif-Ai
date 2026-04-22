@@ -607,42 +607,42 @@ const bottomIcons = [
 <style scoped lang="scss">
 @use "sass:color";
 // ============================================
-// 设计系统变量
+// 工业企业风设计系统变量
 // ============================================
-$font-family-base: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-$font-family-display: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+$font-family-base: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+$font-family-display: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-// 主题色系
-$primary-color: #6366f1;  // Indigo 500 - 主色调
-$primary-light: #818cf8;  // Indigo 400
-$primary-dark: #4f46e5;   // Indigo 600
-$primary-bg: rgba(99, 102, 241, 0.08);
-$primary-border: rgba(99, 102, 241, 0.2);
+// 主题色系 - 工业蓝
+$primary-color: #1e40af;
+$primary-light: #2563eb;
+$primary-dark: #1e3a8a;
+$primary-bg: rgba(30, 64, 175, 8%);
+$primary-border: rgba(30, 64, 175, 20%);
 
 // 功能色
-$success-color: #10b981;
-$warning-color: #f59e0b;
-$info-color: #8b5cf6;
+$success-color: #059669;
+$warning-color: #d97706;
+$info-color: #7c3aed;
 
-// 中性色
-$text-primary: #1e293b;
+// 中性色 - 工业灰
+$text-primary: #1f2937;
 $text-secondary: #64748b;
-$text-muted: #94a3b8;
-$border-color: #e2e8f0;
-$bg-subtle: #f8fafc;
+$text-muted: #6b7280;
+$border-color: #d1d5db;
+$bg-subtle: #f8f9fa;
 
-// 圆角
-$radius-sm: 8px;
-$radius-md: 12px;
-$radius-lg: 16px;
-$radius-xl: 24px;
+// 统一圆角 - 4px 工业硬朗感
+$radius-sm: 4px;
+$radius-md: 4px;
+$radius-lg: 4px;
+$radius-xl: 4px;
 $radius-full: 9999px;
 
-// 阴影
-$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-$shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+// 阴影 - 极弱投影
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 2px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
 
 // ============================================
 // 基础布局
@@ -653,7 +653,7 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   align-items: center;
   height: 100%;
   width: 100%;
-  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  background-color: var(--c-bg, #f8f9fa);
   position: relative;
 }
 
@@ -684,7 +684,7 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   gap: 8px;
   padding: 8px 14px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: $radius-sm;
   border: 1px solid transparent;
 
@@ -734,12 +734,12 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   position: relative;
   display: inline-flex;
   align-items: center;
-  font-size: 64px;
+  font-size: 56px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   height: auto;
   margin: 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   font-family: $font-family-display;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -784,24 +784,22 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   width: 100%;
   max-width: 880px;
   background-color: #fff;
-  border-radius: $radius-xl;
-  box-shadow: $shadow-lg;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
   border: 1px solid $border-color;
-  padding: 24px;
+  padding: 20px;
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    box-shadow: $shadow-xl;
     border-color: color.adjust($border-color, $lightness: -5%);
-    transform: translateY(-2px);
   }
 
   &:focus-within {
-    border-color: $primary-light;
-    box-shadow: $shadow-xl, 0 0 0 3px $primary-bg;
+    border-color: $primary-color;
+    box-shadow: $shadow-sm, 0 0 0 2px $primary-border;
   }
 }
 
@@ -822,9 +820,9 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  border-radius: 14px;
+  border-radius: $radius-sm;
   background: #f0edff;
-  color: #7e6bf2;
+  color: $primary-color;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
@@ -886,14 +884,14 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: $radius-full;
+  border-radius: $radius-sm;
   font-family: $font-family-base;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;
   border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: default;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -908,7 +906,7 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: $radius-full;
+  border-radius: $radius-sm;
   font-family: $font-family-base;
   font-size: 13px;
   font-weight: 500;
@@ -916,9 +914,9 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   letter-spacing: 0;
   color: $text-secondary;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   background-color: $bg-subtle;
-  border: 1px solid transparent;
+  border: 1px solid $border-color;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -930,8 +928,7 @@ $shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   &:hover {
     background-color: color.adjust($bg-subtle, $lightness: -3%);
     color: $text-primary;
-    border-color: $border-color;
-    transform: translateY(-1px);
+    border-color: $primary-color;
 
     .text-14 {
       transform: scale(1.1);

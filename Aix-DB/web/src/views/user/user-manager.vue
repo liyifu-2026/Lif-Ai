@@ -294,7 +294,21 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-@use "@/styles/typography.scss" as *;
+$primary-color: #1e40af;
+$primary-light: #2563eb;
+$primary-bg: rgba(30, 64, 175, 8%);
+$primary-border: rgba(30, 64, 175, 20%);
+
+$text-primary: #1f2937;
+$text-secondary: #64748b;
+$text-muted: #6b7280;
+$border-color: #d1d5db;
+$border-light: #e5e7eb;
+$bg-subtle: #f8f9fa;
+
+$radius-base: 4px;
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+
 .user-manager {
   height: 100%;
   display: flex;
@@ -306,18 +320,18 @@ onMounted(() => {
     justify-content: space-between;
     align-items: center;
     padding: 16px 24px;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid $border-light;
 
     .title-section {
       display: flex;
       align-items: center;
 
       h2 {
-        @include h3-style;
+        font-size: 18px;
+        font-weight: 600;
+        color: $text-primary;
         margin: 0;
-        color: $heading-color;
         -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
       }
     }
 

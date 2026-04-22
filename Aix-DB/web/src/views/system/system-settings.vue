@@ -153,21 +153,31 @@ const handleBack = () => {
 </template>
 
 <style lang="scss" scoped>
+$primary-color: #1e40af;
+$primary-bg: rgba(30, 64, 175, 8%);
+$text-primary: #1f2937;
+$text-secondary: #64748b;
+$text-muted: #6b7280;
+$border-color: #d1d5db;
+$border-light: #e5e7eb;
+$bg-subtle: #f8f9fa;
+$radius-base: 4px;
+
 .system-settings-page-container {
   display: flex;
   height: 100%;
   width: 100%;
   overflow: hidden;
-  background-color: #f9fafb;
+  background-color: $bg-subtle;
 }
 
 .page-sidebar {
   width: 240px;
   background-color: #fff;
-  border-right: 1px solid #f3f4f6;
+  border-right: 1px solid $border-light;
   display: flex;
   flex-direction: column;
-  transition: width 0.3s ease;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
 
   &.collapsed {
@@ -198,27 +208,27 @@ const handleBack = () => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #f3f4f6;
-    color: #1f2937;
+    border-bottom: 1px solid $border-light;
+    color: $text-primary;
     white-space: nowrap;
 
     .title {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 600;
     }
 
     .collapse-btn {
       cursor: pointer;
-      color: #6b7280;
+      color: $text-muted;
       padding: 4px;
-      border-radius: 4px;
+      border-radius: $radius-base;
       display: flex;
       align-items: center;
       justify-content: center;
 
       &:hover {
-        background-color: #f3f4f6;
-        color: #111827;
+        background-color: $bg-subtle;
+        color: $text-primary;
       }
     }
   }
@@ -229,52 +239,56 @@ const handleBack = () => {
     overflow: hidden auto;
 
     .menu-item {
-      padding: 12px 16px;
-      margin-bottom: 4px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 2px;
+      border-radius: $radius-base;
       cursor: pointer;
-      color: #4b5563;
-      transition: all 0.2s;
+      color: $text-secondary;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       font-size: 14px;
       display: flex;
       align-items: center;
       white-space: nowrap;
+      border: 1px solid transparent;
 
       .icon-wrapper {
         display: flex;
         align-items: center;
         justify-content: center;
         margin-right: 12px;
-        transition: margin 0.3s;
+        transition: margin 0.2s;
       }
 
       &:hover {
-        background-color: #f9fafb;
-        color: #111827;
+        background-color: $bg-subtle;
+        color: $text-primary;
+        border-color: $border-light;
       }
 
       &.active {
-        background-color: #eff6ff;
-        color: #3b82f6;
+        background-color: $primary-bg;
+        color: $primary-color;
         font-weight: 500;
+        border-color: transparent;
       }
     }
   }
 
   .sidebar-footer {
     padding: 12px;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid $border-light;
 
     .menu-item {
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: $radius-base;
       cursor: pointer;
-      color: #4b5563;
-      transition: all 0.2s;
+      color: $text-secondary;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       font-size: 14px;
       display: flex;
       align-items: center;
       white-space: nowrap;
+      border: 1px solid transparent;
 
       &.collapsed {
         padding: 12px 0;
@@ -287,8 +301,9 @@ const handleBack = () => {
       }
 
       &:hover {
-        background-color: #f9fafb;
-        color: #111827;
+        background-color: $bg-subtle;
+        color: $text-primary;
+        border-color: $border-light;
       }
     }
   }
@@ -298,17 +313,13 @@ const handleBack = () => {
   flex: 1;
   height: 100%;
   overflow-y: auto;
-  min-width: 0; // Prevent flex item from overflowing
-
-  /* Hide the header and back button inside DatasourceManager and UserManager when displayed here */
+  min-width: 0;
 
   :deep(.datasource-manager .header .title-section .back-btn),
   :deep(.user-manager .header .title-section .back-btn),
   :deep(.llm-config .header .title-section .back-btn) {
     display: none !important;
   }
-
-  /* Adjust padding if needed */
 
   :deep(.datasource-manager),
   :deep(.user-manager),
