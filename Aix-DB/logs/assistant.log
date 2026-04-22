@@ -1,0 +1,321 @@
+INFO     | 2026-04-23 00:00:03 | [PID:327396] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:00:03 | [PID:327396] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:00:04 | [PID:327396] | runners.py:182 | _run_server_forever() | Starting worker [327396]
+INFO     | 2026-04-23 00:00:21 | [PID:327396] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:00:52 | [PID:327396] | runners.py:185 | _run_server_forever() | Stopping worker [327396]
+INFO     | 2026-04-23 00:00:52 | [PID:327396] | runners.py:195 | _run_server_forever() | Worker complete [327396]
+INFO     | 2026-04-23 00:02:48 | [PID:328484] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:02:48 | [PID:328484] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:02:49 | [PID:328484] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:02:56 | [PID:328484] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:02:56 | [PID:328484] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:02:56 | [PID:328484] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 00:02:56 | [PID:328484] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 00:02:56 | [PID:328532] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:02:56 | [PID:328532] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:02:57 | [PID:328532] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:03:02 | [PID:328532] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:03:02 | [PID:328532] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:03:02 | [PID:328484] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 00:03:02 | [PID:328484] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 00:03:02 | [PID:328484] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 00:03:02 | [PID:328583] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:03:02 | [PID:328583] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:03:02 | [PID:328584] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:03:02 | [PID:328584] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:03:03 | [PID:328583] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:03:03 | [PID:328584] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:03:07 | [PID:328584] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:03:07 | [PID:328583] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:03:07 | [PID:328584] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:03:07 | [PID:328583] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:03:08 | [PID:328584] | runners.py:182 | _run_server_forever() | Starting worker [328584]
+INFO     | 2026-04-23 00:03:08 | [PID:328583] | runners.py:182 | _run_server_forever() | Starting worker [328583]
+INFO     | 2026-04-23 00:04:09 | [PID:328584] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:04:25 | [PID:328584] | runners.py:185 | _run_server_forever() | Stopping worker [328584]
+INFO     | 2026-04-23 00:04:25 | [PID:328484] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 00:04:25 | [PID:328583] | runners.py:185 | _run_server_forever() | Stopping worker [328583]
+INFO     | 2026-04-23 00:04:25 | [PID:328583] | runners.py:195 | _run_server_forever() | Worker complete [328583]
+INFO     | 2026-04-23 00:04:25 | [PID:328584] | runners.py:195 | _run_server_forever() | Worker complete [328584]
+INFO     | 2026-04-23 00:04:27 | [PID:328484] | startup.py:1151 | serve() | Server Stopped
+INFO     | 2026-04-23 00:07:03 | [PID:330001] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:07:03 | [PID:330001] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:07:04 | [PID:330001] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:07:12 | [PID:330001] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:12 | [PID:330001] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:12 | [PID:330001] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 00:07:12 | [PID:330001] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 00:07:12 | [PID:330064] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:07:12 | [PID:330064] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:07:13 | [PID:330064] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:07:17 | [PID:330064] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:18 | [PID:330064] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:18 | [PID:330001] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 00:07:18 | [PID:330001] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 00:07:18 | [PID:330001] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 00:07:18 | [PID:330129] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:07:18 | [PID:330129] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:07:18 | [PID:330130] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:07:18 | [PID:330130] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:07:18 | [PID:330130] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:07:18 | [PID:330129] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:07:23 | [PID:330129] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:23 | [PID:330129] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:23 | [PID:330130] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:23 | [PID:330130] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:07:24 | [PID:330129] | runners.py:182 | _run_server_forever() | Starting worker [330129]
+INFO     | 2026-04-23 00:07:24 | [PID:330130] | runners.py:182 | _run_server_forever() | Starting worker [330130]
+INFO     | 2026-04-23 00:07:48 | [PID:330130] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:08:41 | [PID:330129] | runners.py:185 | _run_server_forever() | Stopping worker [330129]
+INFO     | 2026-04-23 00:08:41 | [PID:330001] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 00:08:41 | [PID:330130] | runners.py:185 | _run_server_forever() | Stopping worker [330130]
+INFO     | 2026-04-23 00:08:41 | [PID:330129] | runners.py:195 | _run_server_forever() | Worker complete [330129]
+INFO     | 2026-04-23 00:08:41 | [PID:330130] | runners.py:195 | _run_server_forever() | Worker complete [330130]
+INFO     | 2026-04-23 00:08:42 | [PID:330001] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 00:08:42 | [PID:330001] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [330129]
+INFO     | 2026-04-23 00:08:50 | [PID:330565] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:08:50 | [PID:330565] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:08:51 | [PID:330565] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:08:57 | [PID:330565] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:08:58 | [PID:330565] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:08:58 | [PID:330565] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 00:08:58 | [PID:330565] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 00:08:58 | [PID:330612] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:08:58 | [PID:330612] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:08:59 | [PID:330612] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:09:03 | [PID:330612] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:09:03 | [PID:330612] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:09:04 | [PID:330565] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 00:09:04 | [PID:330565] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 00:09:04 | [PID:330565] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 00:09:04 | [PID:330662] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:09:04 | [PID:330662] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:09:04 | [PID:330663] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:09:04 | [PID:330663] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:09:04 | [PID:330662] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:09:04 | [PID:330663] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:09:09 | [PID:330662] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:09:09 | [PID:330662] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:09:09 | [PID:330663] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:09:09 | [PID:330663] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:09:10 | [PID:330662] | runners.py:182 | _run_server_forever() | Starting worker [330662]
+INFO     | 2026-04-23 00:09:10 | [PID:330663] | runners.py:182 | _run_server_forever() | Starting worker [330663]
+INFO     | 2026-04-23 00:09:18 | [PID:330662] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:09:22 | [PID:330565] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 00:09:22 | [PID:330663] | runners.py:185 | _run_server_forever() | Stopping worker [330663]
+INFO     | 2026-04-23 00:09:22 | [PID:330662] | runners.py:185 | _run_server_forever() | Stopping worker [330662]
+INFO     | 2026-04-23 00:09:22 | [PID:330663] | runners.py:195 | _run_server_forever() | Worker complete [330663]
+INFO     | 2026-04-23 00:09:22 | [PID:330662] | runners.py:195 | _run_server_forever() | Worker complete [330662]
+INFO     | 2026-04-23 00:09:22 | [PID:330565] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 00:09:22 | [PID:330565] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [330662]
+INFO     | 2026-04-23 00:10:13 | [PID:331036] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:10:13 | [PID:331036] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:10:13 | [PID:331036] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:10:21 | [PID:331036] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:21 | [PID:331036] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:21 | [PID:331036] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 00:10:21 | [PID:331036] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 00:10:21 | [PID:331092] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:10:21 | [PID:331092] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:10:22 | [PID:331092] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:10:26 | [PID:331092] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:26 | [PID:331092] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:26 | [PID:331036] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 00:10:26 | [PID:331036] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 00:10:26 | [PID:331036] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 00:10:27 | [PID:331143] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:10:27 | [PID:331143] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:10:27 | [PID:331144] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:10:27 | [PID:331144] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:10:27 | [PID:331143] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:10:27 | [PID:331144] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:10:32 | [PID:331144] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:32 | [PID:331143] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:32 | [PID:331144] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:32 | [PID:331143] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:10:33 | [PID:331144] | runners.py:182 | _run_server_forever() | Starting worker [331144]
+INFO     | 2026-04-23 00:10:33 | [PID:331143] | runners.py:182 | _run_server_forever() | Starting worker [331143]
+INFO     | 2026-04-23 00:10:36 | [PID:331144] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:10:39 | [PID:331144] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:10:41 | [PID:331143] | res_decorator.py:131 | http_res_wrapper() | Request Path: /user/login, Method: POST, Params: {}, JSON Body: {'username': 'admin', 'password': '123456'}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:10:41 | [PID:331143] | res_decorator.py:131 | http_res_wrapper() | Request Path: /user/login, Method: POST, Params: {}, JSON Body: {'username': 'admin', 'password': '123456'}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:12:07 | [PID:331036] | manager.py:389 | shutdown_signal() | Received signal SIGINT. Shutting down.
+INFO     | 2026-04-23 00:12:07 | [PID:331144] | runners.py:185 | _run_server_forever() | Stopping worker [331144]
+INFO     | 2026-04-23 00:12:07 | [PID:331143] | runners.py:185 | _run_server_forever() | Stopping worker [331143]
+INFO     | 2026-04-23 00:12:07 | [PID:331144] | runners.py:195 | _run_server_forever() | Worker complete [331144]
+INFO     | 2026-04-23 00:12:07 | [PID:331143] | runners.py:195 | _run_server_forever() | Worker complete [331143]
+INFO     | 2026-04-23 00:12:07 | [PID:331036] | manager.py:384 | shutdown_signal() | Shutdown interrupted. Killing.
+INFO     | 2026-04-23 00:12:07 | [PID:331036] | manager.py:373 | kill() | Killing Sanic-Server-0-0 [331143]
+INFO     | 2026-04-23 00:12:29 | [PID:332020] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:12:29 | [PID:332020] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:12:30 | [PID:332020] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:15:03 | [PID:333223] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:15:03 | [PID:333223] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:15:04 | [PID:333223] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:15:11 | [PID:333223] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:11 | [PID:333223] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:11 | [PID:333223] | motd.py:148 | display() | 
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             Sanic v25.3.0                              │
+  │                   Goin' Fast @ http://0.0.0.0:18088                    │
+  ├───────────────────────┬────────────────────────────────────────────────┤
+  │ [48;2;255;13;104m                     [0m │      app: Aix-DB                               │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▄███ █████ ██    [0m │     mode: production, w/ 2 workers             │
+  │ [38;2;255;255;255;48;2;255;13;104m   ██                [0m │   server: sanic, HTTP/1.1                      │
+  │ [38;2;255;255;255;48;2;255;13;104m    ▀███████ ███▄    [0m │   python: 3.11.15                              │
+  │ [38;2;255;255;255;48;2;255;13;104m                ██   [0m │ platform: Linux-6.19.12-zen1-1-zen-x86_64-with │
+  │ [38;2;255;255;255;48;2;255;13;104m   ████ ████████▀    [0m │           -glibc2.43                           │
+  │ [48;2;255;13;104m                     [0m │ packages: sanic-routing==23.12.0,              │
+  │ Build Fast. Run Fast. │           sanic-ext==24.12.0                   │
+  └───────────────────────┴────────────────────────────────────────────────┘
+
+WARNING  | 2026-04-23 00:15:11 | [PID:333223] | startup.py:700 | _helper() | [33mSanic is running in PRODUCTION mode. Consider using '--debug' or '--dev' while actively developing your application.[0m
+INFO     | 2026-04-23 00:15:12 | [PID:333277] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:15:12 | [PID:333277] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:15:12 | [PID:333277] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:15:17 | [PID:333277] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:17 | [PID:333277] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:17 | [PID:333223] | minio_util.py:55 | ensure_bucket() | Bucket 'filedata' already exists.
+INFO     | 2026-04-23 00:15:17 | [PID:333223] | minio_util.py:75 | ensure_bucket() | Bucket 'filedata' set to public.
+INFO     | 2026-04-23 00:15:17 | [PID:333223] | serv.py:85 | init_minio() | ✅ [SERV] MinIO bucket 'filedata' initialized successfully
+INFO     | 2026-04-23 00:15:17 | [PID:333335] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:15:17 | [PID:333335] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:15:17 | [PID:333336] | load_env.py:121 | load_env() | Logging configuration loaded successfully from config/logging.conf, colorlog_available=True
+INFO     | 2026-04-23 00:15:17 | [PID:333336] | load_env.py:135 | load_env() | ====当前配置文件是:.env.dev====
+INFO     | 2026-04-23 00:15:18 | [PID:333335] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:15:18 | [PID:333336] | db_connection_pool.py:56 | __init__() | Database connection pool initialized.
+INFO     | 2026-04-23 00:15:22 | [PID:333336] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:22 | [PID:333336] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:22 | [PID:333335] | loader.py:132 | <module>() | Loading faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:22 | [PID:333335] | loader.py:134 | <module>() | Successfully loaded faiss with AVX2 support.
+INFO     | 2026-04-23 00:15:23 | [PID:333336] | runners.py:182 | _run_server_forever() | Starting worker [333336]
+INFO     | 2026-04-23 00:15:23 | [PID:333335] | runners.py:182 | _run_server_forever() | Starting worker [333335]
+INFO     | 2026-04-23 00:15:30 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:34 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:47 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/login, Method: POST, Params: {}, JSON Body: {'username': 'admin', 'password': '123456'}, Response: {'code': 200, 'msg': 'ok', 'data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjEiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzc2OTYwOTQ3fQ.tbz51PJ-s4iiI3g6U_POUrtQGjgx9X-WtvAQYt6gFr8'}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:51 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:51 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[], total_count=0, current_page=1, total_pages=0)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:51 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:51 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:15:51 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:16:10 | [PID:333336] | llm_service.py:67 | exec_query() | query param: {"query": "你好", "chat_id": "85450136-ed1b-4e27-a1df-22c34323d49c", "uuid": "2cd92f25-71b0-4d45-bc9a-388046f6bf3a", "qa_type": "COMMON_QA", "file_list": [], "datasource_id": null, "selected_skills": null}
+WARNING  | 2026-04-23 00:16:10 | [PID:333336] | enhanced_common_agent.py:133 | _init_mcp_client() | MCP_HUB_COMMON_QA_GROUP_URL 未配置，MCP 工具将不可用
+INFO     | 2026-04-23 00:16:18 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:16:20 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:16:21 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'name': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'id': 1, 'userName': 'admin', 'password': '$2b$12$rmnFss1KlnSgcRKCv/Q8e.cSeK2OpV9qPg.7TFc7QyCAxdJEnEfDK', 'mobile': None, 'role': 'admin', 'createTime': '2024-01-15 15:30:00', 'updateTime': '2024-01-15 15:30:00'}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:16:23 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:04 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: POST, Params: {}, JSON Body: {'name': 'Silion', 'supplier': 1, 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'protocol': 1, 'api_domain': 'https://api.siliconflow.cn/v1', 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'config_list': [{'key': '', 'val': ''}]}, Response: {'code': 200, 'msg': 'ok', 'data': True} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:04 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:06 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:07 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:07 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'name': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'id': 1, 'userName': 'admin', 'password': '$2b$12$rmnFss1KlnSgcRKCv/Q8e.cSeK2OpV9qPg.7TFc7QyCAxdJEnEfDK', 'mobile': None, 'role': 'admin', 'createTime': '2024-01-15 15:30:00', 'updateTime': '2024-01-15 15:30:00'}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:08 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /ds_permission/list, Method: POST, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:10 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 1000}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'id': 1, 'userName': 'admin', 'password': '$2b$12$rmnFss1KlnSgcRKCv/Q8e.cSeK2OpV9qPg.7TFc7QyCAxdJEnEfDK', 'mobile': None, 'role': 'admin', 'createTime': '2024-01-15 15:30:00', 'updateTime': '2024-01-15 15:30:00'}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:14 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:14 | [PID:333335] | res_decorator.py:131 | http_res_wrapper() | Request Path: /terminology/list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 10, 'word': ''}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:14 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:15 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:16 | [PID:333335] | local_embedding.py:108 | _get_local_embedding_model() | Using local model path: ./models/models--shibing624--text2vec-base-chinese/snapshots/183bb99aa7af74355fb58d16edf8c13ae7c5433e
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:131 | http_res_wrapper() | Request Path: /system/data-training/page/1/10, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 9999, 'msg': '系统异常', 'data': None} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[], total_count=0, current_page=1, total_pages=0)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:17 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:20 | [PID:333336] | llm_service.py:67 | exec_query() | query param: {"query": "你好", "chat_id": "4b22a51d-5457-4f0d-9a23-d23e38475e6a", "uuid": "2a597835-227a-4a3a-9fb5-5417a7db0add", "qa_type": "COMMON_QA", "file_list": [], "datasource_id": null, "selected_skills": null}
+WARNING  | 2026-04-23 00:19:20 | [PID:333336] | enhanced_common_agent.py:133 | _init_mcp_client() | MCP_HUB_COMMON_QA_GROUP_URL 未配置，MCP 工具将不可用
+INFO     | 2026-04-23 00:19:23 | [PID:333336] | _client.py:1740 | _send_single_request() | HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+INFO     | 2026-04-23 00:19:25 | [PID:333335] | SentenceTransformer.py:227 | __init__() | Load pretrained SentenceTransformer: ./models/models--shibing624--text2vec-base-chinese/snapshots/183bb99aa7af74355fb58d16edf8c13ae7c5433e
+ERROR    | 2026-04-23 00:19:25 | [PID:333335] | local_embedding.py:182 | _get_local_embedding_model() | Failed to load local embedding model: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/home/leaif/opt/Aix-DB/common/local_embedding.py", line 155, in _get_local_embedding_model
+    _embedding_model = HuggingFaceEmbeddings(
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Aix-DB/.venv/lib/python3.11/site-packages/langchain_huggingface/embeddings/huggingface.py", line 97, in __init__
+    self._client = model_cls(
+                   ^^^^^^^^^^
+  File "/home/leaif/opt/Aix-DB/.venv/lib/python3.11/site-packages/sentence_transformers/SentenceTransformer.py", line 327, in __init__
+    modules, self.module_kwargs = self._load_sbert_model(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/opt/Aix-DB/.venv/lib/python3.11/site-packages/sentence_transformers/SentenceTransformer.py", line 2245, in _load_sbert_model
+    modules_config = json.load(fIn)
+                     ^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leaif/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+INFO     | 2026-04-23 00:19:25 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/embedding-migration/model-info, Method: GET, Params: {}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': {'model_type': 'offline', 'model_name': 'shibing624/text2vec-base-chinese', 'dimension': 768}} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:19:29 | [PID:333336] | enhanced_common_agent.py:658 | run_agent() | add_user_record 返回 record_id=1, uuid_str=2a597835-227a-4a3a-9fb5-5417a7db0add, session_id=4b22a51d-5457-4f0d-9a23-d23e38475e6a
+INFO     | 2026-04-23 00:21:11 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/skill/list, Method: GET, Params: {'scope': ['common']}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': [{'name': 'docx', 'description': "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.", 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/docx', 'enabled': True}, {'name': 'pdf', 'description': 'Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/pdf', 'enabled': True}, {'name': 'pptx', 'description': 'Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates, layouts, speaker notes, or comments. Trigger whenever the user mentions "deck," "slides," "presentation," or references a .pptx filename, regardless of what they plan to do with the content afterward. If a .pptx file needs to be opened, created, or touched, use this skill.', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/pptx', 'enabled': True}, {'name': 'web-access', 'description': '所有联网操作必须通过此 skill 处理，包括：搜索、网页抓取、登录后操作、网络交互等。 触发场景：用户要求搜索信息、查看网页内容、访问需要登录的网站、操作网页界面、抓取社交媒体内容（小红书、微博、推特等）、读取动态渲染页面、以及任何需要真实浏览器环境的网络任务。', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/web-access', 'enabled': True}, {'name': 'xlsx', 'description': 'Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like "the xlsx in my downloads") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/xlsx', 'enabled': True}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:16 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/skill/list, Method: GET, Params: {'scope': ['deep']}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': [{'name': 'frontend-design', 'description': 'Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.', 'path': '/home/leaif/opt/Aix-DB/agent/deepagent/skills/frontend-design', 'enabled': True}, {'name': 'query-writing', 'description': '用于编写和执行 SQL 查询 - 支持多维度分析、多条 SQL 协同、智能图表推荐', 'path': '/home/leaif/opt/Aix-DB/agent/deepagent/skills/query-writing', 'enabled': True}, {'name': 'report-generation', 'description': '生成数据分析报告：探索表结构 → 多维度查询 → 智能深度分析归因 → 动态风格 HTML 可视化报告（ECharts）', 'path': '/home/leaif/opt/Aix-DB/agent/deepagent/skills/report-generation', 'enabled': True}, {'name': 'schema-exploration', 'description': '用于发现和理解数据库结构、表、列和关系，支持 M-Schema 格式输出，智能表过滤', 'path': '/home/leaif/opt/Aix-DB/agent/deepagent/skills/schema-exploration', 'enabled': True}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:24 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/skill/list, Method: GET, Params: {'scope': ['common']}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': [{'name': 'docx', 'description': "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.", 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/docx', 'enabled': True}, {'name': 'pdf', 'description': 'Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/pdf', 'enabled': True}, {'name': 'pptx', 'description': 'Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates, layouts, speaker notes, or comments. Trigger whenever the user mentions "deck," "slides," "presentation," or references a .pptx filename, regardless of what they plan to do with the content afterward. If a .pptx file needs to be opened, created, or touched, use this skill.', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/pptx', 'enabled': True}, {'name': 'web-access', 'description': '所有联网操作必须通过此 skill 处理，包括：搜索、网页抓取、登录后操作、网络交互等。 触发场景：用户要求搜索信息、查看网页内容、访问需要登录的网站、操作网页界面、抓取社交媒体内容（小红书、微博、推特等）、读取动态渲染页面、以及任何需要真实浏览器环境的网络任务。', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/web-access', 'enabled': True}, {'name': 'xlsx', 'description': 'Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like "the xlsx in my downloads") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.', 'path': '/home/leaif/opt/Aix-DB/agent/common/skills/xlsx', 'enabled': True}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /user/query_user_record_list, Method: POST, Params: {}, JSON Body: {'page': 1, 'size': 20, 'search_text': ''}, Response: {'code': 200, 'msg': 'ok', 'data': PaginatedResponse(records=[{'uuid': '2a597835-227a-4a3a-9fb5-5417a7db0add', 'question': '你好', 'chat_id': '4b22a51d-5457-4f0d-9a23-d23e38475e6a', 'qa_type': 'COMMON_QA', 'datasource_id': None, 'datasource_name': None}], total_count=1, current_page=1, total_pages=1)} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:24 | [PID:333336] | res_decorator.py:97 | http_res_wrapper() | Request Path: /datasource/list, Method: GET, Params: {}, JSON Body: , Response: {'code': 200, 'msg': 'ok', 'data': []} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
+INFO     | 2026-04-23 00:21:24 | [PID:333335] | res_decorator.py:97 | http_res_wrapper() | Request Path: /system/aimodel, Method: GET, Params: {'model_type': ['1']}, JSON Body: {}, Response: {'code': 200, 'msg': 'ok', 'data': [{'id': 1, 'supplier': 1, 'name': 'Silion', 'model_type': 1, 'base_model': 'deepseek-ai/DeepSeek-R1', 'default_model': True, 'api_key': 'sk-eoznfyjtbrsqqcjnipbvzbntzzgoshnlzioakbmnpylwzmbk', 'api_domain': 'https://api.siliconflow.cn/v1', 'protocol': 1, 'config': '[{"key": "", "val": "", "name": null}]', 'status': 1, 'create_time': 1776874744}]} [root logger level: 20, handlers: 2]
