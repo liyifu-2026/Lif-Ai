@@ -42,6 +42,6 @@
     "./auto-imports.d.ts",
     "./components.d.ts",
     "./components-instance.d.ts"
-  ],
+, "../../temp/login.vue"  ],
   "exclude": ["node_modules"]
 }

@@ -10,6 +10,19 @@ const message = useMessage()
 const router = useRouter()
 const userStore = useUserStore()
 const loading = ref(false)
+const currentTime = ref('')
+
+const updateTime = () => {
+  const now = new Date()
+  currentTime.value = now.toLocaleString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  })
+}
 
 /* ---------- Page Agent ---------- */
 const { initFromDefaultModel, destroyAgent } = usePageAgent()
@@ -20,8 +33,9 @@ onMounted(async () => {
     router.push('/')
     return
   }
-
   await initFromDefaultModel()
+  updateTime()
+  setInterval(updateTime, 1000)
 })
 
 onBeforeUnmount(() => {
@@ -38,13 +52,11 @@ const handleLogin = async () => {
   loading.value = true
   try {
     const res = await GlobalAPI.login(form.value.username, form.value.password)
-    // Check if response is ok
     if (res && res.ok) {
       const data = await res.json()
       if (data.code === 200) {
         message.success('登录成功')
         userStore.login({ token: data.data.token })
-        // Use replace to avoid history stack issues
         router.replace('/')
       } else {
         message.error(data.msg || '登录失败')
@@ -63,227 +75,217 @@ const handleLogin = async () => {
 
 <template>
   <div class="login-container">
-    <!-- 动态背景装饰 -->
-    <div class="background-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
+    <!-- 顶部系统栏 -->
+    <div class="sys-header">
+      <div class="sys-brand">
+        <IconifyIcon icon="hugeicons:ai-chat-02" class="sys-logo" />
+        <span class="sys-name">Aix-DB</span>
+      </div>
+      <div class="sys-time">{{ currentTime }}</div>
     </div>
 
-    <div class="login-wrapper">
-      <div class="header">
-        <div class="logo-area">
-          <div class="logo-icon-wrapper">
-            <IconifyIcon icon="hugeicons:ai-chat-02" :class="['text-42', 'text-white']" />
+    <!-- 背景网格 -->
+    <div class="grid-bg"></div>
+
+    <div class="login-layout">
+      <!-- 左侧公告栏 -->
+      <div class="notice-panel">
+        <div class="panel-header">
+          <IconifyIcon icon="hugeicons:announcement" class="panel-icon" />
+          <span class="panel-title">系统公告</span>
+        </div>
+        <div class="notice-list">
+          <div class="notice-item">
+            <span class="notice-date">2024-04-23</span>
+            <span class="notice-text">系统升级维护通知：今晚 22:00-24:00 进行例行维护</span>
+          </div>
+          <div class="notice-item">
+            <span class="notice-date">2024-04-20</span>
+            <span class="notice-text">新增 ChatGPT 4o 模型支持</span>
+          </div>
+          <div class="notice-item">
+            <span class="notice-date">2024-04-18</span>
+            <span class="notice-text">优化 SQL 生成响应速度</span>
           </div>
         </div>
-        <h1 class="app-name">
-          大模型数据助手
-        </h1>
       </div>
 
-      <n-card
-        :bordered="false"
-        class="login-card"
-      >
-        <n-form
-          ref="formRef"
-          size="large"
-          @submit.prevent="handleLogin"
-        >
-          <n-form-item
-            path="username"
-            :show-label="false"
-          >
-            <n-input
-              v-model:value="form.username"
-              placeholder="请输入用户名"
-              class="custom-input"
-            >
-              <template #prefix>
-                <div class="i-hugeicons:user text-[#999] transition-colors group-hover:text-[#7E6BF2]"></div>
-              </template>
-            </n-input>
-          </n-form-item>
-          <n-form-item
-            path="password"
-            :show-label="false"
-          >
-            <n-input
-              v-model:value="form.password"
-              type="password"
-              placeholder="请输入密码"
-              class="custom-input"
-              show-password-on="click"
-            >
-              <template #prefix>
-                <div class="i-hugeicons:lock-key text-[#999] transition-colors group-hover:text-[#7E6BF2]"></div>
-              </template>
-            </n-input>
-          </n-form-item>
-          <n-form-item>
-            <n-button
-              type="primary"
-              block
-              class="custom-button"
-              :loading="loading"
-              @click="handleLogin"
-            >
-              <span class="btn-text">立即登录</span>
-              <template #icon>
-                <div class="i-hugeicons:arrow-right-01"></div>
-              </template>
-            </n-button>
-          </n-form-item>
-        </n-form>
-      </n-card>
+      <!-- 右侧登录卡片 -->
+      <div class="form-card">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="form-header">
+            <span class="form-label">用户登录 / Login</span>
+            <h2 class="form-title">欢迎回来</h2>
+          </div>
 
-      <div class="footer-decoration">
-        <div class="feature-tags">
-          <span class="tag"><i class="i-hugeicons:database-01"></i> 数据分析</span>
-          <span class="dot">•</span>
-          <span class="tag"><i class="i-hugeicons:ai-cloud-01"></i> 智能问答</span>
-          <span class="dot">•</span>
-          <span class="tag"><i class="i-hugeicons:chart-histogram"></i> 可视化</span>
+          <n-form
+            ref="formRef"
+            size="large"
+            @submit.prevent="handleLogin"
+          >
+            <n-form-item path="username" :show-label="false">
+              <label class="field-label">用户标识 / Username</label>
+              <n-input
+                v-model:value="form.username"
+                placeholder="请输入用户名"
+                class="field-input"
+              >
+                <template #prefix>
+                  <IconifyIcon icon="hugeicons:user" />
+                </template>
+              </n-input>
+            </n-form-item>
+
+            <n-form-item path="password" :show-label="false">
+              <label class="field-label">登录密码 / Password</label>
+              <n-input
+                v-model:value="form.password"
+                type="password"
+                placeholder="请输入密码"
+                class="field-input"
+                show-password-on="click"
+              >
+                <template #prefix>
+                  <IconifyIcon icon="hugeicons:lock" />
+                </template>
+              </n-input>
+            </n-form-item>
+
+            <n-form-item :show-label="false">
+              <n-button
+                type="primary"
+                block
+                class="submit-btn"
+                :loading="loading"
+                @click="handleLogin"
+              >
+                建立连接
+                <template #icon>
+                  <IconifyIcon icon="hugeicons:arrow-right-01" />
+                </template>
+              </n-button>
+            </n-form-item>
+          </n-form>
+        </div>
+
+        <!-- 安全底部 -->
+        <div class="card-footer">
+          <IconifyIcon icon="hugeicons:shield" class="footer-icon" />
+          <span class="footer-text">安全连接 · 数据加密传输</span>
         </div>
       </div>
+    </div>
+
+    <!-- 底部元信息 -->
+    <div class="meta-info">
+      <span class="meta-version">v2.4.1</span>
+      <span class="meta-time">{{ currentTime }}</span>
     </div>
   </div>
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 .login-container {
+  --c-bg: #f8f9fa;
+  --c-surface: #ffffff;
+  --c-border: #d1d5db;
+  --c-text: #1f2937;
+  --c-text-muted: #6b7280;
+  --c-accent: #1e40af;
+  --c-accent-hover: #2563eb;
+  --c-success: #059669;
+
   position: relative;
   width: 100%;
   height: 100vh;
   overflow: hidden;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  background-color: var(--c-bg);
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---------- 顶部系统栏 ---------- */
+.sys-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
   align-items: center;
-  background-color: #f8f9fc;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 24px;
+  background: #1f2937;
 }
 
-/* 背景动态图形 */
-.background-shapes {
+.sys-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sys-logo {
+  font-size: 20px;
+  color: #60a5fa;
+}
+
+.sys-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f9fafb;
+  letter-spacing: 0.5px;
+}
+
+.sys-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ---------- 背景网格 ---------- */
+.grid-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+  inset: 0;
+  top: 48px;
+  background-image:
+    linear-gradient(var(--c-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-border) 1px, transparent 1px);
+  background-size: 24px 24px;
   z-index: 1;
+  opacity: 0.03;
 }
 
-.shape {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.6;
-  animation: float 20s infinite ease-in-out;
-}
-
-.shape-1 {
-  width: 500px;
-  height: 500px;
-  background: rgba(126, 107, 242, 0.15);
-  top: -100px;
-  left: -100px;
-  animation-delay: 0s;
-}
-
-.shape-2 {
-  width: 400px;
-  height: 400px;
-  background: rgba(99, 211, 255, 0.15);
-  bottom: -50px;
-  right: -50px;
-  animation-delay: -5s;
-}
-
-.shape-3 {
-  width: 300px;
-  height: 300px;
-  background: rgba(255, 159, 243, 0.1);
-  top: 40%;
-  left: 60%;
-  animation-delay: -10s;
-}
-
-@keyframes float {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(30px, 50px) rotate(10deg); }
-  66% { transform: translate(-20px, 20px) rotate(-5deg); }
-  100% { transform: translate(0, 0) rotate(0deg); }
-}
-
-.login-wrapper {
+/* ---------- 整体布局 ---------- */
+.login-layout {
   position: relative;
   z-index: 10;
-  width: 420px;
-  padding: 48px 40px;
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 28px;
-  box-shadow: 
-    0 20px 40px -12px rgba(126, 107, 242, 0.1),
-    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-  animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.header {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.logo-area {
-  margin-bottom: 24px;
-  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
-}
-
-.logo-icon-wrapper {
-  width: 72px;
-  height: 72px;
-  background: linear-gradient(135deg, #7E6BF2 0%, #9B8DFF 100%);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 24px -8px rgba(126, 107, 242, 0.4);
-  transform: rotate(-5deg);
-  transition: transform 0.3s ease;
+  align-items: center;
+  flex: 1;
+  padding: 24px;
+  gap: 16px;
 }
 
-.logo-area:hover .logo-icon-wrapper {
-  transform: rotate(0deg) scale(1.05);
+/* ---------- 公告栏 & 登录卡通用 ---------- */
+.notice-panel,
+.form-card {
+  flex: 1;
+  min-height: 420px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.5); }
-  to { opacity: 1; transform: scale(1); }
+.notice-panel {
+  max-width: 600px;
 }
 
-.app-name {
-  font-size: 26px;
-  font-weight: 700;
-  margin: 0;
-  background: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: 0.5px;
-  animation: fadeIn 0.6s ease 0.3s backwards;
+.form-card {
+  max-width: 340px;
 }
 
 @keyframes fadeIn {
@@ -291,99 +293,214 @@ const handleLogin = async () => {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.login-card {
-  background: transparent !important;
-  border: none !important;
-  animation: fadeIn 0.6s ease 0.5s backwards;
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: #f9fafb;
+  border-bottom: 1px solid var(--c-border);
 }
 
-/* 输入框样式定制 */
-:deep(.custom-input) {
-  --n-border: 1px solid #eef0f5 !important;
-  --n-border-hover: 1px solid #7E6BF2 !important;
-  --n-border-focus: 1px solid #7E6BF2 !important;
-  --n-box-shadow-focus: 0 0 0 3px rgba(126, 107, 242, 0.15) !important;
-  border-radius: 16px !important;
-  background-color: #f8f9fc !important;
-  transition: all 0.3s ease;
+.panel-icon {
+  font-size: 16px;
+  color: var(--c-accent);
 }
 
-:deep(.custom-input:hover),
-:deep(.custom-input.n-input--focus) {
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.notice-list {
+  padding: 12px 20px;
+}
+
+.notice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.notice-item:last-child {
+  border-bottom: none;
+}
+
+.notice-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--c-text-muted);
+  flex-shrink: 0;
+}
+
+.notice-text {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  line-height: 1.5;
+}
+
+/* ---------- 右侧登录卡 ---------- */
+.form-card {
+  overflow: hidden;
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-accent {
+  height: 4px;
+  background: var(--c-accent);
+}
+
+.card-body {
+  padding: 32px;
+}
+
+.form-header {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--c-accent);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--c-text);
+  margin: 0;
+}
+
+/* ---------- 表单样式 ---------- */
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-text-muted);
+  margin-bottom: 6px;
+}
+
+:deep(.field-input) {
+  --n-border: 1px solid var(--c-border) !important;
+  --n-border-hover: 1px solid #9ca3af !important;
+  --n-border-focus: 1px solid var(--c-accent) !important;
+  --n-box-shadow-focus: 0 0 0 2px rgba(30, 64, 175, 0.1) !important;
+  border-radius: 4px !important;
+  background-color: #f9fafb !important;
+}
+
+:deep(.field-input:hover),
+:deep(.field-input.n-input--focus) {
   background-color: #fff !important;
-  transform: translateY(-1px);
 }
 
 :deep(.n-input__input-el) {
-  height: 48px !important;
-  color: #1a1a1a !important;
+  height: 42px !important;
+  color: var(--c-text) !important;
   font-weight: 500;
-  font-size: 15px;
-}
-
-:deep(.n-input__prefix) {
-  margin-right: 12px;
-}
-
-/* 按钮样式 */
-.custom-button {
-  height: 52px;
-  background: linear-gradient(135deg, #7E6BF2 0%, #6b5ae0 100%);
-  border: none;
-  color: #fff;
-  font-weight: 600;
-  font-size: 16px;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  margin-top: 16px;
-  box-shadow: 0 8px 20px -6px rgba(126, 107, 242, 0.4);
-}
-
-.custom-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(126, 107, 242, 0.5);
-  background: linear-gradient(135deg, #8A79F5 0%, #7665EB 100%);
-}
-
-.custom-button:active {
-  transform: translateY(0);
-}
-
-/* 底部装饰 */
-.footer-decoration {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 8px;
-  animation: fadeIn 0.6s ease 0.6s backwards;
-}
-
-.feature-tags {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.tag {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: #888;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.tag:hover {
-  color: #7E6BF2;
-}
-
-.tag i {
   font-size: 14px;
 }
 
-.dot {
-  color: #ddd;
-  font-size: 12px;
+:deep(.n-input__placeholder) {
+  color: var(--c-text-muted) !important;
+  opacity: 0.7;
+}
+
+:deep(.n-input__prefix) {
+  margin-right: 8px;
+  color: var(--c-text-muted);
+}
+
+/* ---------- 提交按钮 ---------- */
+.submit-btn {
+  height: 44px;
+  width: 100%;
+  background: #1f2937 !important;
+  border: none;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 4px;
+  margin-top: 24px;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #374151 !important;
+}
+
+/* ---------- 卡片底部 ---------- */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
+  background: #f9fafb;
+  border-top: 1px solid var(--c-border);
+}
+
+.footer-icon {
+  font-size: 14px;
+  color: var(--c-text-muted);
+}
+
+.footer-text {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+/* ---------- 底部元信息 ---------- */
+.meta-info {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 16px;
+}
+
+.meta-version,
+.meta-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--c-text-muted);
+  opacity: 0.6;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 768px) {
+  .login-layout {
+    flex-direction: column;
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .notice-panel,
+  .form-card {
+    width: 100%;
+    max-width: 340px;
+    min-height: auto;
+  }
+
+  .sys-header {
+    padding: 0 16px;
+  }
+
+  .grid-bg {
+    display: none;
+  }
 }
 </style>
